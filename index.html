@@ -1295,7 +1295,7 @@
 // Seoul Trip — all trip data lives here.
 window.TRIP = {
   id: 'seoul-2027', flag: '🇰🇷', bookingsTitle: 'Flights and Stays',
-  version: '0.8', versionDate: '18 Dec 2026',
+  version: '0.9', versionDate: '18 Dec 2026',
   title: 'Seoul Trip', brand: 'SEL',
   subtitle: 'Winter in Seoul — Subway, Taxis and Two Van Days',
   dateLabel: 'Dec 2026 – Jan 2027',
@@ -2518,7 +2518,11 @@ window.TRIP = {
           return '<div class="person"><span class="avatar' + (child ? ' child' : '') + '">' + esc(String(m.name).charAt(0).toUpperCase()) + '</span><span class="pname"><b>' + esc(m.name) + '</b><em>' + (child ? 'Child' : 'Adult') + '</em></span><span class="page">' + age + '</span>' + tools + '</div>';
         }).join('') + '</div>';
       }).join('');
+      // Preserve an in-progress passcode entry across live refreshes so typing isn't wiped.
+      var _pf = (document.activeElement && document.activeElement.id === 'tvPass');
+      var _pEl = $('tvPass'), _pv = _pEl ? _pEl.value : null, _ps = (_pf && _pEl) ? _pEl.selectionStart : null;
       drawEditor(fams);
+      if (_pv != null && _pv !== '') { var _np = $('tvPass'); if (_np) { _np.value = _pv; if (_pf) { try { _np.focus(); _np.setSelectionRange(_ps, _ps); } catch (e) {} } } }
     }
     function drawEditor(fams) {
       var box = $('tvEdit');
