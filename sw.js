@@ -1,5 +1,5 @@
-var CACHE = 'seoul-trip-v1';
-var FILES = ['./', './index.html'];
+var CACHE = 'seoul-trip-v2';
+var FILES = ['./', './index.html', './config.js', './manifest.json', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));
