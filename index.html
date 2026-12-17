@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><!-- TRIP-DASH v5.1 (Seoul) --><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><title>Seoul Trip</title><meta name="theme-color" content="#14487f"><link rel="manifest" href="./manifest.json"><link rel="apple-touch-icon" href="./icons/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Seoul Trip"><style>
+<html lang="en"><head><!-- TRIP-DASH v5.3 (Seoul) --><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><title>Seoul Trip</title><meta name="theme-color" content="#14487f"><link rel="manifest" href="./manifest.json"><link rel="apple-touch-icon" href="./icons/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Seoul Trip"><style>
 
 
 
@@ -1295,7 +1295,7 @@
 // Seoul Trip — all trip data lives here.
 window.TRIP = {
   id: 'seoul-2027', flag: '🇰🇷', bookingsTitle: 'Flights and Stays',
-  version: '0.9', versionDate: '18 Dec 2026',
+  version: '1.0', versionDate: '18 Dec 2026',
   title: 'Seoul Trip', brand: 'SEL',
   subtitle: 'Winter in Seoul — Subway, Taxis and Two Van Days',
   dateLabel: 'Dec 2026 – Jan 2027',
@@ -1447,7 +1447,7 @@ window.TRIP = {
       { title: 'Vivaldi Park Snowy Land', note: 'Tickets for everyone — price to confirm when booking.', who: 'S' },
       { title: 'Hanbok, Running Man, entry tickets', note: 'Hanbok S$24–38 per adult (draft), kids less. Running Man, Alpaca World, Nami, Namsan — see Day by Day.', who: 'S' }
     ],
-    rateNote: 'KRW items are converted to SGD at this rate for the totals. The card above shows it per 1 KRW (shared with the Perth dashboard); the current figure of 0.00092 means about S$9.20 per 10,000 KRW. Set it to what your card actually charges.'
+    rateNote: 'KRW items are converted to SGD at this rate for the totals. Set it to what your card actually charges.'
   },
 
   travellers: {
@@ -2052,11 +2052,22 @@ window.TRIP = {
     return restMatch != null ? restMatch : anyMatch;
   }
 
+  // Weak currencies (1 unit < S$0.05, e.g. KRW, JPY): quote the local amount for S$10.
+  function fxWeak(r) { return r > 0 && r < 0.05; }
+  function fxNum(n, dp) { return n.toLocaleString('en-SG', { minimumFractionDigits: dp, maximumFractionDigits: dp }); }
+  function fxLines(r) {
+    if (fxWeak(r)) {
+      var unit = Math.pow(10, Math.floor(Math.log(10 / r) / Math.LN10));
+      return '<p class="fxbig"><b>' + CUR.localSym + fxNum(Math.round(10 / r), 0) + '</b> <span>= ' + CUR.homeSym + '10</span></p>' +
+        '<p class="fxsub">' + CUR.localSym + fxNum(unit, 0) + ' = ' + CUR.homeSym + fxNum(unit * r, 2) + ' · ' + CUR.localSym + fxNum(unit * 5, 0) + ' = ' + CUR.homeSym + fxNum(unit * 5 * r, 2) + '</p>';
+    }
+    return '<p class="fxbig"><b>' + CUR.homeSym + r.toFixed(4) + '</b> <span>per 1 ' + CUR.local + '</span></p>' +
+      '<p class="fxsub">' + CUR.localSym + '100 = ' + CUR.homeSym + (100 * r).toFixed(2) + ' · ' + CUR.homeSym + '100 = ' + CUR.localSym + (100 / r).toFixed(2) + '</p>';
+  }
   function fxCard() {
     var r = (window.__FXRATE__ != null) ? window.__FXRATE__ : CUR.rate;
     return '<div class="card fxinfo"><div class="cardhead"><h2>Exchange Rate</h2><button class="iconbtn tiny" data-openfx aria-label="Open converter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button></div>' +
-      '<p class="fxbig"><b>' + CUR.homeSym + r.toFixed(4) + '</b> <span>per 1 ' + CUR.local + '</span></p>' +
-      '<p class="fxsub">' + CUR.localSym + '100 = ' + CUR.homeSym + (100 * r).toFixed(2) + ' · ' + CUR.homeSym + '100 = ' + CUR.localSym + (100 / r).toFixed(2) + '</p>' +
+      fxLines(r) +
       '<p class="foot">Mid-market reference. Tap ⇄ to convert an amount.</p></div>';
   }
   function suggestionsCard(i) {
@@ -2335,11 +2346,11 @@ window.TRIP = {
     // ---- FX converter
     function liveRate() { return (window.__FXRATE__ != null) ? window.__FXRATE__ : CUR.rate; }
     var fxRate = liveRate();
-    function fxLine() { var el = document.getElementById('fxRateLine'); if (el) el.textContent = '1 ' + CUR.local + ' = ' + CUR.homeSym + fxRate.toFixed(4) + ' ' + CUR.home + ' · mid-market'; }
+    function fxLine() { var el = document.getElementById('fxRateLine'); if (el) el.textContent = fxWeak(fxRate) ? (CUR.localSym + fxNum(Math.round(10 / fxRate), 0) + ' = ' + CUR.homeSym + '10 · mid-market') : ('1 ' + CUR.local + ' = ' + CUR.homeSym + fxRate.toFixed(4) + ' ' + CUR.home + ' · mid-market'); }
     function fxCalc(from) {
       var a = document.getElementById('fxA'), bb = document.getElementById('fxB');
       if (from === 'A') { var v = parseFloat(a.value); bb.value = isNaN(v) ? '' : (v * fxRate).toFixed(2); }
-      else { var w = parseFloat(bb.value); a.value = isNaN(w) ? '' : (w / fxRate).toFixed(2); }
+      else { var w = parseFloat(bb.value); a.value = isNaN(w) ? '' : (w / fxRate).toFixed(fxWeak(fxRate) ? 0 : 2); }
     }
     document.addEventListener('click', function (e) {
       if (e.target.closest && (e.target.closest('#fxBtn') || e.target.closest('[data-openfx]'))) {
@@ -2498,13 +2509,14 @@ window.TRIP = {
     }
     function rpc(fn, args) { return api('rpc/' + fn, { method: 'POST', body: args }); }
     function status(kind) { var el = $('tvStatus'); el.textContent = { live: 'Live list — changes show on everyone’s phone.', offline: 'Offline — showing the last copy this phone saw.', fallback: 'Couldn’t reach the shared list — showing the built-in copy.', stat: 'Read-only list. Shared editing isn’t switched on yet.' }[kind] || ''; el.className = 'tvstatus ' + kind; }
-    function load() {
+    function load(keep) {
+      keep = keep !== false;
       if (!LIVE) { rows = flatten(FALLBACK); status('stat'); draw(); return Promise.resolve(); }
       return api('travellers?select=id,family,family_code,name,age,role,sort&trip=eq.' + encodeURIComponent(T.id) + '&order=family_code.asc,sort.asc,id.asc')
-        .then(function (rs) { if (!Array.isArray(rs)) throw new Error('Unexpected reply'); rows = rs; store('trav-cache', JSON.stringify(rows)); status('live'); draw(); })
-        .catch(function () { var c = null; try { c = JSON.parse(read('trav-cache') || 'null'); } catch (e) {} if (c && c.length) { rows = c; status('offline'); } else { rows = flatten(FALLBACK); status('fallback'); } draw(); });
+        .then(function (rs) { if (!Array.isArray(rs)) throw new Error('Unexpected reply'); rows = rs; store('trav-cache', JSON.stringify(rows)); status('live'); draw(keep); })
+        .catch(function () { var c = null; try { c = JSON.parse(read('trav-cache') || 'null'); } catch (e) {} if (c && c.length) { rows = c; status('offline'); } else { rows = flatten(FALLBACK); status('fallback'); } draw(keep); });
     }
-    function draw() {
+    function draw(keep) {
       var fams = group(rows), total = rows.length, kids = 0; rows.forEach(function (r) { if (r.role === 'child') kids++; }); var adults = total - kids;
       var fw = fams.length === 1 ? 'family' : 'families', kw = kids === 1 ? 'kid' : 'kids', aw = adults === 1 ? 'adult' : 'adults', el;
       if ((el = $('tvFact'))) el.textContent = adults + ' ' + aw + ', ' + kids + ' ' + kw;
@@ -2518,11 +2530,20 @@ window.TRIP = {
           return '<div class="person"><span class="avatar' + (child ? ' child' : '') + '">' + esc(String(m.name).charAt(0).toUpperCase()) + '</span><span class="pname"><b>' + esc(m.name) + '</b><em>' + (child ? 'Child' : 'Adult') + '</em></span><span class="page">' + age + '</span>' + tools + '</div>';
         }).join('') + '</div>';
       }).join('');
-      // Preserve an in-progress passcode entry across live refreshes so typing isn't wiped.
-      var _pf = (document.activeElement && document.activeElement.id === 'tvPass');
-      var _pEl = $('tvPass'), _pv = _pEl ? _pEl.value : null, _ps = (_pf && _pEl) ? _pEl.selectionStart : null;
+      // Keep whatever is being typed when a background refresh redraws the editor.
+      var _box = $('tvEdit'), _snap = null, _af = null, _caret = null;
+      if (keep && _box) {
+        _snap = {};
+        Array.prototype.forEach.call(_box.querySelectorAll('input[id],select[id],textarea[id]'), function (el) { _snap[el.id] = el.value; });
+        var _ae = document.activeElement;
+        if (_ae && _ae.id && _box.contains(_ae)) { _af = _ae.id; try { _caret = _ae.selectionStart; } catch (e) {} }
+      }
       drawEditor(fams);
-      if (_pv != null && _pv !== '') { var _np = $('tvPass'); if (_np) { _np.value = _pv; if (_pf) { try { _np.focus(); _np.setSelectionRange(_ps, _ps); } catch (e) {} } } }
+      if (_snap) {
+        Object.keys(_snap).forEach(function (id) { var el = $(id); if (el) el.value = _snap[id]; });
+        var _fam = $('tvFam'), _row = $('tvNewFamRow'); if (_fam && _row) _row.hidden = _fam.value !== '__new';
+        if (_af) { var _n = $(_af); if (_n) { try { _n.focus({ preventScroll: true }); if (_caret != null && _n.setSelectionRange) _n.setSelectionRange(_caret, _caret); } catch (e) {} } }
+      }
     }
     function drawEditor(fams) {
       var box = $('tvEdit');
@@ -2544,11 +2565,11 @@ window.TRIP = {
       busy = true; msg('Saving…', true);
       var args = { p_passcode: getPass(), p_trip: T.id, p_family: family, p_family_code: code, p_name: name, p_age: age, p_role: role };
       (editingId ? rpc('update_traveller', Object.assign({ p_id: editingId }, args)) : rpc('add_traveller', args))
-        .then(function () { var wasEdit = !!editingId; editingId = null; busy = false; return load().then(function () { msg(wasEdit ? 'Saved.' : name + ' added.', true); }); })
+        .then(function () { var wasEdit = !!editingId; editingId = null; busy = false; return load(false).then(function () { msg(wasEdit ? 'Saved.' : name + ' added.', true); }); })
         .catch(function (e) { busy = false; if (/passcode/i.test(e.message)) { setPass(''); draw(); msg('The passcode has changed — enter the new one.'); } else msg('Couldn’t save: ' + e.message); });
     }
     function remove(id) { var r = rows.filter(function (x) { return x.id === id; })[0]; if (!r || !confirm('Remove ' + r.name + ' from the trip?')) return;
-      rpc('delete_traveller', { p_passcode: getPass(), p_trip: T.id, p_id: id }).then(function () { if (editingId === id) editingId = null; return load(); }).then(function () { msg(r.name + ' removed.', true); }).catch(function (e) { msg('Couldn’t remove: ' + e.message); }); }
+      rpc('delete_traveller', { p_passcode: getPass(), p_trip: T.id, p_id: id }).then(function () { if (editingId === id) editingId = null; return load(false); }).then(function () { msg(r.name + ' removed.', true); }).catch(function (e) { msg('Couldn’t remove: ' + e.message); }); }
     document.addEventListener('click', function (e) {
       var t = e.target;
       if (t.id === 'tvUnlock') { var v = ($('tvPass').value || '').trim(); if (!v) return msg('Enter the passcode.'); msg('Checking…', true);
