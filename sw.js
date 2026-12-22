@@ -1,4 +1,4 @@
-var CACHE = 'seoul-trip-v5';
+var CACHE = 'seoul-trip-v6';
 var FILES = ['./', './index.html', './config.js', './manifest.json', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', function (e) {

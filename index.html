@@ -1295,12 +1295,12 @@
 // Seoul Trip — all trip data lives here.
 window.TRIP = {
   id: 'seoul-2027', flag: '🇰🇷', bookingsTitle: 'Flights and Stays',
-  version: '1.0', versionDate: '18 Dec 2026',
+  version: '1.1', versionDate: '23 Dec 2026',
   title: 'Seoul Trip', brand: 'SEL',
   subtitle: 'Winter in Seoul — Subway, Taxis and Two Van Days',
   dateLabel: 'Dec 2026 – Jan 2027',
   start: '2026-12-29', end: '2027-01-04',
-  currency: { home: 'SGD', homeSym: 'S$', local: 'KRW', localSym: '₩', rate: 0.00092 },
+  currency: { home: 'SGD', homeSym: 'S$', local: 'KRW', localSym: '₩', rate: 0.000972 },
 
   // Two families = split slider and "who owes whom" turn on. Accommodation is the one shared cost.
   families: [
@@ -1316,7 +1316,7 @@ window.TRIP = {
     { label: 'Cost', dyn: 'cost', go: 'tab-4' }
   ],
 
-  banner: '<b>Flights and accommodation are booked. The day trips are not.</b> The two private-van days (30 Dec, 1 Jan) and the ticketed activities are still open, and the Cheng family’s own flights are not on record here.',
+  banner: '<b>Flights and accommodation are booked. The day trips are not.</b> Snowy Land (30 Dec) closed on 8 Dec for warm weather and was due to reopen on 22 Dec with four zones only, so check it is open before paying. Still to book: vans for 30 Dec and 1 Jan, a pre-dawn airport van for 4 Jan, the hanbok slot and Running Man. The Cheng family’s own flights are not on record here.',
 
   bookings: [
     { kind: 'flight', title: 'SQ608 — outbound', sub: 'SIN → ICN · 00:10 → 07:25 · Economy · fare below covers both bookings, round trip', dates: '29 Dec (Tue)', cost: 1049.60, ref: 'DXHZUG / DX6G86', who: 'F' },
@@ -1330,7 +1330,7 @@ window.TRIP = {
     { route: 'Seoul → Vivaldi Park, Hongcheon', note: '30 Dec · private van — not booked', time: '~1h 30m', dist: 'each way', kind: 'long' },
     { route: 'Seoul → Alpaca World → Nami → Hongdae', note: '1 Jan · private van — not booked · holiday traffic', time: '~4h 30m', dist: 'in the van', kind: 'long' },
     { route: 'Chungjeongno → Incheon Station', note: '2 Jan · Line 2 one stop, then Line 1 to the end', time: '~1h 15m', dist: 'each way', kind: 'mid' },
-    { route: 'Seoul → Incheon Airport', note: '4 Jan · SQ607 departs 08:50 · leave the apartment ~05:00 to be there by 05:50', time: '~60 min', dist: 'AREX / bus', kind: 'easy' }
+    { route: 'Seoul → Incheon Airport', note: '4 Jan · SQ607 departs 08:50 · leave the apartment ~05:00 to be there by 05:50 · not booked', time: '~60 min', dist: 'pre-booked van', kind: 'easy' }
   ],
   legsFoot: 'Moving time only — add 10–15 min per change with the kids. Group of 7, so a standard 4-seat taxi is never enough: book two taxis, or a large/van taxi in Kakao T. Snow and holiday traffic can add an hour to the van days and the airport road. The return is an 08:50 flight, so 4 Jan is a pre-dawn start, not a lazy morning.',
 
@@ -1338,14 +1338,16 @@ window.TRIP = {
     { open: true, title: 'Accommodation total', note: 'Stay is booked (HMZQQRXZ23) but no price is on record. Add the amount from the Airbnb app — shared 50/50 by default; slide it on the Costs page if you want a per-head split (7 people = about 55/45).' },
     { open: true, title: 'Cheng family flights', note: 'Only the Fad family’s SQ bookings are on record here (SQ608/SQ607, refs DXHZUG and DX6G86). Add the Cheng family’s flights, seats and fare when known.' },
     { open: true, title: 'Cheng family ages', note: 'Chris, Ain and Isa are on the traveller list without ages. Add them — the draft’s age notes (7, 9, toddler) don’t line up with the roster, so the kid-suitability notes may need a tweak once ages are set.' },
-    { open: true, title: 'Private van, 30 Dec and 1 Jan', note: 'Not booked. Ask for child seats. Cheaper option for 30 Dec: the resort shuttle from Lotte Hotel Myeongdong (~08:00, per the draft).' },
-    { open: true, title: 'Vivaldi Park Snowy Land tickets', note: 'Book 2–4 weeks ahead and confirm it has opened for the season.' },
+    { open: true, title: 'Private van, 30 Dec and 1 Jan', note: 'Not booked. Ask for a van that seats 7 and for child seats. Cheaper option for 30 Dec: a shuttle from Hongik Univ. Stn Exit 8 (07:00) or Euljiro 1-ga Exit 8 (07:30), back about 20:00.' },
+    { open: true, title: 'Vivaldi Park Snowy Land tickets', note: 'Closed on 8 Dec for warm weather; due to reopen on 22 Dec with four zones. Confirm it is open and which zones are running before paying.' },
     { open: true, title: 'Hanbok slot and Running Man Experience, 31 Dec', note: 'Both busy over New Year — book online in advance.' },
+    { open: true, title: 'Airport van, 4 Jan', note: 'Pick-up about 05:00 for 7 people and bags. The first express train is too late to arrive 3 hours ahead.' },
+    { open: true, title: 'e-Arrival Card', note: 'Free, online, from 26 Dec (within 3 days of arrival). Needed by anyone without a K-ETA. Singapore passports do not need a K-ETA until 31 Dec 2027.' },
     { open: true, title: 'T-money cards', note: 'One per person, incl. children. Buy at the airport convenience store on landing.' },
     { title: '4 Jan is an early departure', note: 'SQ607 leaves 08:50, so the family is gone before the 11:00 checkout — leave the apartment about 05:00. No sightseeing.' },
     { title: 'New Year’s Eve and 1 Jan', note: 'Many small restaurants close or run short hours on 1 Jan. Check every halal place on the list for that day.' }
   ],
-  overviewFoot: 'Everything on this page follows the booking apps, never the emails. The stay dates and times above are from the live Airbnb reservation. Flights: S$804.20 (Fad, ref DXHZUG) + S$245.40 taxes (Siti, Kyl, Kyen, ref DX6G86, plus 153,000 KrisFlyer miles) = S$1,049.60, shown once on the outbound row. Miles are not in the S$ totals. Prices are rough and in KRW with SGD at the rate on the Costs page; opening hours and holiday closures all need verifying.',
+  overviewFoot: 'Everything on this page follows the booking apps, never the emails. The stay dates and times above are from the live Airbnb reservation. Flights: S$804.20 (Fad, ref DXHZUG) + S$245.40 taxes (Siti, Kyl, Kyen, ref DX6G86, plus 153,000 KrisFlyer miles) = S$1,049.60, shown once on the outbound row. Miles are not in the S$ totals. Prices are rough and in KRW with SGD at the rate on the Costs page; opening hours and prices were rechecked on 23 Dec 2026, mostly from travel guides and listings, so confirm anything you are paying for.',
 
   maps: {
     loopTitle: 'Seoul on the Map', loopNote: 'Opens central Seoul in Google Maps. For walking and on-the-ground directions use Naver Map or Kakao Map.',
@@ -1371,67 +1373,208 @@ window.TRIP = {
 
   // One entry per day, in order from start to end. wx: sun | part | breeze | cloud | rain | snow | cold
   days: [
-    { where: 'Land Seoul · Namsan · Myeongdong', tag: 'Arrive', desc: 'SQ608 departs SIN 00:10 and lands ICN 07:25. AREX to Seoul Station, leave the bags, Namsan in the middle of the day, check in from 15:00, Myeongdong in the evening.',
-      notes: ['07:25 Land (SQ608) · immigration, bags, buy T-money cards', '09:00–10:15 AREX to Seoul Station; T-Luggage storage at B1F near Exit 1', '10:30 Breakfast, then taxi to the Namsan Cable Car', '12:00–14:00 Cable car + N Seoul Tower · 14:00 lunch near Seoul Station', '15:00 Earliest check-in (Airbnb) · collect bags, taxi to Chungjeong-ro · keypad self check-in', '16:30–21:30 Myeongdong: street food, dinner, shopping', 'Overnight flight then a long first day — cut Myeongdong short if the kids flag'],
-      kind: 'easy', place: 'Seoul', wx: 'cold', hi: '2°', lo: '−6°', label: 'Land · Namsan', short: 'Land',
-      sug: [['[Namsan Cable Car](https://map.naver.com/p/search/%EB%82%A8%EC%82%B0%EC%BC%80%EC%9D%B4%EB%B8%94%EC%B9%B4) + [N Seoul Tower](https://map.naver.com/p/search/N%EC%84%9C%EC%9A%B8%ED%83%80%EC%9B%8C)', '~10 min taxi from Seoul Station · cable car ~₩15,000 adult return (~S$14), observatory extra · kids yes · must-see · holiday queues'],
-            ['[Myeongdong](https://map.naver.com/p/search/%EB%AA%85%EB%8F%99) halal dinner', 'Busan Jib (BBQ), BSJ Chicken & Wok, Kampungku, Namsan Garden · street stalls from ~17:00 · worth-it · verify hours'],
-            ['AREX: express or all-stop', 'Express ~43 min, ~₩11,000 adult / ₩8,000 child (~S$10 / S$7). All-stop ~60 min, ~₩4,500 on T-money (~S$4). Verify fares.']] },
+    { where: "Land Seoul · Namsan · Myeongdong",
+      tag: "Arrive",
+      desc: "SQ608 departs SIN 00:10 and lands ICN 07:25. AREX to Seoul Station, leave the bags, Namsan in the middle of the day, check in from 15:00, Myeongdong in the evening.",
+      notes: [
+        "Before flying: every traveller without a K-ETA needs the free [e-Arrival Card](https://www.e-arrivalcard.go.kr/portal/main/index.do), done online from 26 Dec",
+        "07:25 Land (SQ608) at Terminal 1 · immigration, bags, buy T-money cards",
+        "09:00–10:15 AREX to Seoul Station; T-Luggage counter on B1F between Exits 1 and 2, open 09:00–22:00",
+        "10:30 Breakfast, then taxi to the Namsan Cable Car",
+        "12:00–14:00 Cable car + N Seoul Tower · 14:00 lunch near Seoul Station",
+        "15:00 Earliest check-in (Airbnb) · collect bags, taxi to Chungjeong-ro · keypad self check-in",
+        "16:30–21:30 Myeongdong: street food, dinner, shopping",
+        "Overnight flight then a long first day — cut Myeongdong short if the kids flag"
+      ],
+      kind: "easy",
+      place: "Seoul",
+      wx: "cold",
+      hi: "0°",
+      lo: "−7°",
+      label: "Land · Namsan",
+      short: "Land",
+      sug: [
+        ["[Namsan Cable Car](https://map.naver.com/p/search/%EB%82%A8%EC%82%B0%EC%BC%80%EC%9D%B4%EB%B8%94%EC%B9%B4) + [N Seoul Tower](https://map.naver.com/p/search/N%EC%84%9C%EC%9A%B8%ED%83%80%EC%9B%8C)", "Cable car ₩15,000 adult / ₩11,500 child return (~S$15 / S$11), 10:00–23:00. Observatory is a separate ₩29,000 / ₩23,000 (~S$28 / S$22) — the terrace and view outside are free, so skip it if it’s hazy."],
+        ["Halal dinner in [Myeongdong](https://map.naver.com/p/search/%EB%AA%85%EB%8F%99)", "[Busanjib KBBQ](https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%EC%A7%91%20%EB%AA%85%EB%8F%998%EA%B8%B8%2011-8) (BBQ, no alcohol), [BSJ Chicken & Wok](https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EB%AA%85%EB%8F%999%EA%B8%B8%207), [Namsan Garden](https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%ED%87%B4%EA%B3%84%EB%A1%9C24%EA%B8%B8%2013-8) (BBQ), or [Kampungku](https://map.naver.com/p/search/%EC%BA%84%ED%92%8D%EC%BF%A0) (Malaysian, to about 21:00)."],
+        ["AREX: express or all-stop", "Express 43 min, ₩13,000 adult / ₩9,500 child (~S$13 / S$9). All-stop about 60 min, ~₩4,750 adult on T-money (~S$5), and it saves the family of four roughly S$25–30."],
+        ["Optional · [Seoul Lantern Festival](https://map.naver.com/p/search/%EC%B2%AD%EA%B3%84%EA%B4%91%EC%9E%A5)", "Free, 18:00–23:00 along Cheonggyecheon stream, about 10–15 min walk from Myeongdong. Runs to 31 Jan, so any evening works."]
+      ] },
 
-    { where: 'Vivaldi Park Snowy Land', tag: 'Van 1h 30m each way', desc: 'Snow day in Hongcheon, Gangwon. Private van there and back, home by 17:00, dinner in Itaewon.',
-      notes: ['07:00 Private van pickup — not booked', '08:30–09:00 Arrive · 09:00–14:00 sledding, tubing, snow play', '14:00 Lunch · 15:00 depart · 16:30–17:00 back at the apartment', '17:00–18:30 Rest, shower, warm up', '18:30 Line 5 to Gongdeok (2 stops), Line 6 to Itaewon (4 stops)', '19:00–21:30 Dinner, stroll, dessert', 'Much colder than Seoul — every layer, waterproof boots'],
-      kind: 'long', place: 'Hongcheon', wx: 'snow', hi: '−1°', lo: '−12°', label: 'Vivaldi Park Snow Day', short: 'SNOW',
-      sug: [['[Vivaldi Park Snowy Land](https://map.naver.com/p/search/%EB%B9%84%EB%B0%9C%EB%94%94%ED%8C%8C%ED%81%AC%20%EC%8A%A4%EB%85%B8%EC%9C%84%EB%9E%9C%EB%93%9C)', '~1h 30m by van · tubing, snow slides, kids’ play zones · kids yes · must-see · price and season opening to verify'],
-            ['[Elysian Gangchon](https://map.naver.com/p/search/%EC%97%98%EB%A6%AC%EC%8B%9C%EC%95%88%20%EA%B0%95%EC%B4%8C) (alternative)', 'Similar distance · calmer, better for a first ski lesson · worth-it'],
-            ['[Itaewon](https://map.naver.com/p/search/%EC%9D%B4%ED%83%9C%EC%9B%90) halal dinner', '~25 min incl. the change · EID Halal Korean, Siti Sarah, Petra, Kervan, Zaiqa, Mr. Kebab · worth-it · verify hours']] },
+    { where: "Vivaldi Park Snowy Land",
+      tag: "Van 1h 30m each way",
+      desc: "Snow day in Hongcheon, Gangwon. Private van there and back, home by 17:00, dinner in Itaewon. Snowy Land shut on 8 Dec for warm weather and was due to reopen on 22 Dec with four zones only, so check before paying.",
+      notes: [
+        "Check Snowy Land is open and which zones are running before you pay: Sono booking centre +82-1588-4888, 09:00–18:00",
+        "07:00 Private van pickup — not booked",
+        "08:30–09:00 Arrive · 09:00–14:00 sledding, tubing, snow play (open 09:00–18:00, no re-entry once you leave)",
+        "14:00 Lunch · 15:00 depart · 16:30–17:00 back at the apartment",
+        "17:00–18:30 Rest, shower, warm up",
+        "18:30 Line 5 to Gongdeok (2 stops), Line 6 to Itaewon (4 stops)",
+        "19:00–21:30 Dinner, stroll, dessert",
+        "Forecast low is −11°C — every layer, waterproof boots, gloves"
+      ],
+      kind: "long",
+      place: "Hongcheon",
+      wx: "snow",
+      hi: "−1°",
+      lo: "−11°",
+      label: "Vivaldi Park Snow Day",
+      short: "SNOW",
+      sug: [
+        ["[Vivaldi Park Snowy Land](https://map.naver.com/p/search/%EB%B9%84%EB%B0%9C%EB%94%94%ED%8C%8C%ED%81%AC%20%EC%8A%A4%EB%85%B8%EC%9C%84%EB%9E%9C%EB%93%9C)", "Weekday ₩43,000, or ₩20,000 for a child under 110 cm (~S$42 / S$19). Due to reopen with Snowy Mini, Kids, New Kids and one racing hill. The faster racing hill needs 120 cm, the slower one 110 cm."],
+        ["Shuttle instead of the van", "[Trazy](https://www.trazy.com/experience/detail/vivaldi-park-snowyland-1day-ski-tour) picks up at Hongik Univ. Stn Exit 8 (07:00) or Euljiro 1-ga Exit 8 (07:30). It leaves the park at 18:00 and is back about 20:00, so Itaewon dinner drops out."],
+        ["Halal dinner in [Itaewon](https://map.naver.com/p/search/%EC%9D%B4%ED%83%9C%EC%9B%90)", "[EID Halal Korean Food](https://map.naver.com/p/search/%EC%9D%B4%EB%93%9C%20%EC%9D%B4%ED%83%9C%EC%9B%90) (Korean, kitchen closes about 21:00), [Petra](https://map.naver.com/p/search/%ED%8E%98%ED%8A%B8%EB%9D%BC%20%EC%9D%B4%ED%83%9C%EC%9B%90) (Jordanian) or [Kervan Itaewon](https://map.naver.com/p/search/%EC%BC%80%EB%A5%B4%EB%B0%98%20%EC%9D%B4%ED%83%9C%EC%9B%90) (Turkish)."],
+        ["Backup · [Ttukseom Hangang sled hill](https://map.naver.com/p/search/%EB%9A%9D%EC%84%AC%ED%95%9C%EA%B0%95%EA%B3%B5%EC%9B%90%20%EB%88%88%EC%8D%B0%EB%A7%A4%EC%9E%A5)", "If Snowy Land stays limited, this city sled hill opens 31 Dec, too late for today but easy on 3 Jan. ₩6,000 (~S$6), 09:00–17:00, slopes shut 12:00–13:00."],
+        ["Other · [Elysian Gangchon](https://map.naver.com/p/search/%EC%97%98%EB%A6%AC%EC%8B%9C%EC%95%88%20%EA%B0%95%EC%B4%8C)", "Similar distance and calmer, better for a first ski lesson. Same warm-weather risk, so check what is open."]
+      ] },
 
-    { where: 'Palace · Bukchon · Insadong · DDP', tag: 'New Year’s Eve', desc: 'Hanbok and Gyeongbokgung in the morning, Bukchon and Insadong midday, DDP at dusk, home by 20:30 for New Year’s Eve in.',
-      notes: ['08:30 Line 5 Chungjeongno → Gwanghwamun (2 stops), then 10–15 min walk', '09:00 Hanbok pick-up · 09:15–12:00 Gyeongbokgung · 12:00 return hanbok', '12:30 Bukchon, then 15–25 min walk downhill to Insadong', '13:30 Lunch in Insadong · 14:30–16:00 Running Man Experience', '16:30 Line 5 Jongno 3-ga → DDP (2 stops) · 17:00–19:00 DDP lights', '19:00 Dinner, buy NYE food · 20:00 Line 5 home, 5 stops, no change', 'Jongno fills up for the Bosingak bell from the evening — be on the train by 20:00'],
-      kind: 'mid', place: 'Seoul', wx: 'cold', hi: '1°', lo: '−7°', label: 'NYE · Palace Day', short: 'NYE',
-      sug: [['[Gyeongbokgung Palace](https://map.naver.com/p/search/%EA%B2%BD%EB%B3%B5%EA%B6%81)', '~25 min door to door · free in hanbok, else ~₩3,000 adult · closed Tuesdays (31 Dec is a Thursday) · must-see · hanbok S$24–38 per adult, book a slot'],
-            ['[Running Man Experience](https://map.naver.com/p/search/%EB%9F%B0%EB%8B%9D%EB%A7%A8%20%EC%B2%B4%ED%97%98%EA%B4%80%20%EC%9D%B8%EC%82%AC%EB%8F%99)', 'Insadong · indoor missions and games · great for older kids, too young for a toddler · worth-it · book ahead'],
-            ['[Bukchon](https://map.naver.com/p/search/%EB%B6%81%EC%B4%8C%ED%95%9C%EC%98%A5%EB%A7%88%EC%9D%84) + [DDP](https://map.naver.com/p/search/%EB%8F%99%EB%8C%80%EB%AC%B8%EB%94%94%EC%9E%90%EC%9D%B8%ED%94%8C%EB%9D%BC%EC%9E%90)', 'Bukchon core lanes are visitor hours only (about 10:00–17:00) and residential — keep it quiet. DDP free to walk; check for a winter light show · skip-if-cold']] },
+    { where: "Palace · Bukchon · Insadong · DDP",
+      tag: "New Year’s Eve",
+      desc: "Hanbok and Gyeongbokgung in the morning, Bukchon and Insadong midday, the DDP light show from 18:00, home by 20:30 for New Year’s Eve in.",
+      notes: [
+        "08:30 Line 5 Chungjeongno → Gwanghwamun (2 stops), then 10–15 min walk",
+        "09:00 Hanbok pick-up · 09:15–12:00 Gyeongbokgung (09:00–17:00, last entry 16:00) · 12:00 return hanbok",
+        "12:30 Bukchon, then 15–25 min walk downhill to Insadong",
+        "13:30 Halal lunch in Insadong · 14:30–16:00 Running Man Experience",
+        "16:30 Line 5 Jongno 3-ga → DDP (2 stops) · warm up and eat an early dinner nearby",
+        "18:00 DDP light show starts (each loop is 30 min) · buy NYE food",
+        "19:30 Line 5 home, 5 stops, no change",
+        "Leave DDP before the countdown crowd: the road in front closes and Exit 1 is restricted for the 22:30 event",
+        "Jongno also fills up for the Bosingak bell — stay clear of Jonggak Station late at night"
+      ],
+      kind: "mid",
+      place: "Seoul",
+      wx: "cold",
+      hi: "−1°",
+      lo: "−8°",
+      label: "NYE · Palace Day",
+      short: "NYE",
+      sug: [
+        ["[Gyeongbokgung Palace](https://map.naver.com/p/search/%EA%B2%BD%EB%B3%B5%EA%B6%81)", "Free in hanbok and for foreign visitors under 19, otherwise ₩3,000 (~S$3). Closed Tuesdays, so Thursday is fine. Book the hanbok slot ahead."],
+        ["[Running Man Experience](https://map.naver.com/p/search/%EB%9F%B0%EB%8B%9D%EB%A7%A8%20%EC%B2%B4%ED%97%98%EA%B4%80%20%EC%9D%B8%EC%82%AC%EB%8F%99)", "₩19,000 for 60 min or ₩25,000 for 90 min (~S$18 / S$24). 10:00–18:00, last entry 17:00 (16:30 for 90 min). Good for Kyl and Kyen; anyone under 110 cm will struggle with some games."],
+        ["[DDP](https://map.naver.com/p/search/%EB%8F%99%EB%8C%80%EB%AC%B8%EB%94%94%EC%9E%90%EC%9D%B8%ED%94%8C%EB%9D%BC%EC%9E%90) winter light show", "Free and in its final night, from 18:00. The countdown show runs 22:30–01:00 with fireworks at midnight, if the adults want to stay out; late subway trains are planned."],
+        ["Halal lunch and dinner", "Lunch: [Cherry Garden Insadong](https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%9D%B8%EC%82%AC%EB%8F%99%EA%B8%B8%2029), 3F, 29 Insadong-gil, 10:00–22:00. Dinner near DDP: [Star Samarkand](https://map.naver.com/p/search/%EC%8A%A4%ED%83%80%EC%82%AC%EB%A7%88%EB%A5%B4%EC%B9%B8%ED%8A%B8) (Uzbek), 10:00–22:00."],
+        ["[Bukchon](https://map.naver.com/p/search/%EB%B6%81%EC%B4%8C%ED%95%9C%EC%98%A5%EB%A7%88%EC%9D%84)", "The core lanes only allow visitors 10:00–17:00, with fines outside those hours. People live here, so keep it quiet. Skip if it’s too cold."]
+      ] },
 
-    { where: 'Alpaca World · Nami Island', tag: 'Van day · public holiday', desc: 'New Year’s Day. Van out to Alpaca World and Nami Island, then straight to Hongdae for dinner. Check every opening time for 1 Jan.',
-      notes: ['08:00 Private van pickup — not booked', '10:00–12:00 Alpaca World, Hongcheon', '12:15 Van to Nami (~1h) · 13:15 ferry across', '13:30 Lunch on Nami · 14:15–15:30 explore · 15:45 ferry back', '15:45 Van to Hongdae, arrive 17:00–17:30', '18:00 Halal dinner · 19:30 stroll · 20:30 Line 2 home', 'Home from Hongdae: Line 2 direct, 4 stops, no change — the draft’s Gongdeok route doesn’t work (Line 2 doesn’t stop there)'],
-      kind: 'long', place: 'Nami', wx: 'cold', hi: '0°', lo: '−11°', label: 'Alpaca World + Nami', short: 'NAMI',
-      sug: [['[Alpaca World](https://map.naver.com/p/search/%EC%95%8C%ED%8C%8C%EC%B9%B4%EC%9B%94%EB%93%9C)', '~2h by van · feed and walk the alpacas · kids yes · must-see for them · verify 1 Jan hours and price'],
-            ['[Nami Island](https://map.naver.com/p/search/%EB%82%A8%EC%9D%B4%EC%84%AC)', '~1h from Alpaca World · entry includes the ferry, price to verify · worth-it · bitter by the river'],
-            ['[Hongdae](https://map.naver.com/p/search/%ED%99%8D%EB%8C%80) halal dinner', 'Busanjib, Halal Stacks, Hello India, King Kebab · many places shut or close early on 1 Jan — verify each']] },
+    { where: "Alpaca World · Nami Island",
+      tag: "Van day · public holiday",
+      desc: "New Year’s Day. Van out to Alpaca World and Nami Island, then straight to Hongdae for dinner. Both list 1 Jan as a normal opening day, but confirm Alpaca World by phone.",
+      notes: [
+        "08:00 Private van pickup — not booked. Charters are usually 10 hours, so ending in Hongdae by 17:30 fits",
+        "10:00–12:00 Alpaca World, Hongcheon (10:00–18:00, last entry 16:30)",
+        "12:15 Van to Nami (~1h) · 13:15 ferry across",
+        "13:30 Halal lunch on Nami · 14:15–15:30 explore · 15:30 ferry back",
+        "15:45 Van to Hongdae, arrive 17:00–17:30",
+        "18:00 Halal dinner · 19:30 stroll · 20:30 Line 2 home",
+        "Home from Hongdae: Line 2 direct, 4 stops, no change"
+      ],
+      kind: "long",
+      place: "Nami",
+      wx: "cold",
+      hi: "0°",
+      lo: "−11°",
+      label: "Alpaca World + Nami",
+      short: "NAMI",
+      sug: [
+        ["[Alpaca World](https://map.naver.com/p/search/%EC%95%8C%ED%8C%8C%EC%B9%B4%EC%9B%94%EB%93%9C)", "₩18,000 from age 3 (~S$17), feed coins ₩1,000 each. It normally closes only for Seollal and Chuseok, or in heavy snow. The restaurant inside is shut on weekdays, so bring snacks."],
+        ["[Nami Island](https://map.naver.com/p/search/%EB%82%A8%EC%9D%B4%EC%84%AC)", "₩19,000 adult / ₩13,000 child up to primary school (~S$18 / S$13), ferry included. Boats every 10–20 min from 09:00 to 18:00. [Dongmoon](https://map.naver.com/p/search/%EB%82%A8%EC%9D%B4%EC%84%AC%20%EB%8F%99%EB%AC%B8) in the Baplex building serves halal food."],
+        ["Halal dinner in [Hongdae](https://map.naver.com/p/search/%ED%99%8D%EB%8C%80)", "[Busanjib Hongdae](https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%EC%A7%91%20%ED%99%8D%EB%8C%80) (BBQ, 11:30–22:00) or [Halal Stacks](https://map.naver.com/p/search/%ED%95%A0%EB%9E%84%EC%8A%A4%ED%83%9D%EC%8A%A4%20%ED%99%8D%EB%8C%80) (gyros, 11:00–22:00). Those are normal hours, so check both for 1 Jan. [Seoul-iya](https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%EC%9D%B4%EC%95%BC%20%EB%8F%99%EA%B5%90%EB%A1%9C%20212-22) is closed on Fridays."],
+        ["Van price guide", "[Alpaca World + Nami private tour](https://www.klook.com/en-SG/activity/69481-alpaca-world-nami-island-nearby-hotplace-tour/) from S$260, tickets extra. Child seats ₩15,000 each in cash, two per van at most. Seven people need the larger van."]
+      ] },
 
-    { where: 'Incheon Chinatown · Wolmido', tag: 'Train 1h 15m each way', desc: 'Day trip by subway: Chinatown and Fairy Tale Village in the morning, Wolmido and the Sea Train after lunch, back in Seoul by 17:30.',
-      notes: ['08:40 Line 2 Chungjeongno → City Hall (1 stop), change to Line 1', 'Line 1: board an Incheon-bound train (not Cheonan or Sinchang) and ride to the end, ~1h 10m', '10:00 Chinatown · 11:30 Songwol-dong Fairy Tale Village next door', '12:30 Lunch · 13:30 Wolmi Sea Train from beside Incheon Station to Wolmido', '14:00 Wolmi Culture Street and seafront · 15:15 café to warm up', '16:00 Head back, arrive ~17:30 · dinner in Myeongdong or Itaewon', 'Halal: Chinatown food is mostly pork-based — plan seafood, or eat in Itaewon at night'],
-      kind: 'long', place: 'Incheon', wx: 'cold', hi: '2°', lo: '−5°', label: 'Incheon Day Trip', short: 'INC',
-      sug: [['[Chinatown](https://map.naver.com/p/search/%EC%9D%B8%EC%B2%9C%20%EC%B0%A8%EC%9D%B4%EB%82%98%ED%83%80%EC%9A%B4) + [Fairy Tale Village](https://map.naver.com/p/search/%EC%86%A1%EC%9B%94%EB%8F%99%20%EB%8F%99%ED%99%94%EB%A7%88%EC%9D%84)', '~1h 15m by subway · free to walk · kids yes · worth-it'],
-            ['[Wolmi Sea Train](https://map.naver.com/p/search/%EC%9B%94%EB%AF%B8%EB%B0%94%EB%8B%A4%EC%97%B4%EC%B0%A8)', 'Starts beside Incheon Station — use it to reach Wolmido instead of the bus · ~₩8,000 adult (~S$7), verify · worth-it'],
-            ['[Wolmido](https://map.naver.com/p/search/%EC%9B%94%EB%AF%B8%EB%8F%84) seafront', 'Open to the wind off the sea · skip-if-cold; keep the café stop']] },
+    { where: "Incheon Chinatown · Wolmido",
+      tag: "Train 1h 15m each way",
+      desc: "Day trip by subway: Chinatown and Fairy Tale Village in the morning, Wolmido and the Sea Train after lunch, back in Seoul by 17:30.",
+      notes: [
+        "08:40 Line 2 Chungjeongno → City Hall (1 stop), change to Line 1",
+        "Line 1: board an Incheon-bound train (not Cheonan or Sinchang) and ride to the end, ~1h 10m",
+        "10:00 Chinatown · 11:30 Songwol-dong Fairy Tale Village next door",
+        "12:30 Lunch · 13:30 Wolmi Sea Train from beside Incheon Station to Wolmido",
+        "14:00 Wolmi Culture Street and seafront · 15:15 café to warm up",
+        "16:00 Head back, arrive ~17:30 · dinner in Myeongdong or Itaewon",
+        "Halal: I found no halal restaurant around Chinatown or Wolmido, and Chinatown food is mostly pork-based — pack lunch or plan plain seafood"
+      ],
+      kind: "long",
+      place: "Incheon",
+      wx: "cold",
+      hi: "3°",
+      lo: "−5°",
+      label: "Incheon Day Trip",
+      short: "INC",
+      sug: [
+        ["[Chinatown](https://map.naver.com/p/search/%EC%9D%B8%EC%B2%9C%20%EC%B0%A8%EC%9D%B4%EB%82%98%ED%83%80%EC%9A%B4) + [Fairy Tale Village](https://map.naver.com/p/search/%EC%86%A1%EC%9B%94%EB%8F%99%20%EB%8F%99%ED%99%94%EB%A7%88%EC%9D%84)", "Free to walk around and next to each other. Best before the Saturday crowds arrive after 11:00."],
+        ["[Wolmi Sea Train](https://map.naver.com/p/search/%EC%9B%94%EB%AF%B8%EB%B0%94%EB%8B%A4%EC%97%B4%EC%B0%A8)", "Weekend fare ₩14,000 adult / ₩8,000 child aged 3–12 (~S$14 / S$8). Runs 10:00–18:00, last departure about 17:10. Buy at the station early, as weekends can sell out. You can hop off once and re-board."],
+        ["[Wolmido](https://map.naver.com/p/search/%EC%9B%94%EB%AF%B8%EB%8F%84) seafront", "Open to the wind off the sea. Skip it if it’s too cold and stay on the Sea Train for the full loop."],
+        ["Halal dinner back in Seoul", "[EID Halal Korean Food](https://map.naver.com/p/search/%EC%9D%B4%EB%93%9C%20%EC%9D%B4%ED%83%9C%EC%9B%90) or [Petra](https://map.naver.com/p/search/%ED%8E%98%ED%8A%B8%EB%9D%BC%20%EC%9D%B4%ED%83%9C%EC%9B%90) in Itaewon, [Busanjib KBBQ](https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%EC%A7%91%20%EB%AA%85%EB%8F%998%EA%B8%B8%2011-8) or [Kampungku](https://map.naver.com/p/search/%EC%BA%84%ED%92%8D%EC%BF%A0) in Myeongdong."],
+        ["Optional · [Seoul Lantern Festival](https://map.naver.com/p/search/%EC%B2%AD%EA%B3%84%EA%B4%91%EC%9E%A5)", "Free, 18:00–23:00. City Hall is on your way home on Line 1, and the stream is a short walk from there."]
+      ] },
 
-    { where: 'COEX · Hongdae · Yeonnam-dong', tag: 'Last full day', desc: 'Starfield Library and Bongeunsa in the morning, then west to Hongdae for lunch, shops and photo booths, and Yeonnam-dong for cafés and dinner.',
-      notes: ['09:15 Line 2 Chungjeongno → Samseong, ~40 min, no change', '10:00 Starfield Library · 11:00 Gangnam Style statue · 11:20 Bongeunsa (5 min walk)', '12:30 To Hongdae: Line 2 direct ~45 min, or taxi 35–50 min (~₩25,000–30,000 per car, ~S$23–28) — not 20–25 min', '13:30 Lunch in Hongdae — halal is thin around COEX', '14:00 Kakao Friends, AK& Hongdae, photo booths, strawberry desserts', '15:30 Yeonnam-dong + Gyeongui Line Forest Park, 10–15 min walk', 'Dinner: few halal places in Yeonnam-dong — use the Hongdae list · Line 2 home, 4 stops'],
-      kind: 'mid', place: 'Seoul', wx: 'cold', hi: '2°', lo: '−6°', label: 'COEX + Hongdae', short: 'HGD',
-      sug: [['[Starfield Library, COEX](https://map.naver.com/p/search/%EB%B3%84%EB%A7%88%EB%8B%B9%20%EB%8F%84%EC%84%9C%EA%B4%80)', '~40 min by Line 2 · free · kids yes · must-see · go at opening, verify hours'],
-            ['[Bongeunsa Temple](https://map.naver.com/p/search/%EB%B4%89%EC%9D%80%EC%82%AC)', '5 min walk from COEX · free · worth-it · beautiful in snow'],
-            ['[Hongdae](https://map.naver.com/p/search/%ED%99%8D%EB%8C%80) + [Yeonnam-dong](https://map.naver.com/p/search/%EC%97%B0%EB%82%A8%EB%8F%99)', 'Line 2 · shops and photo booths the kids will love · must-see · strawberry season desserts everywhere']] },
+    { where: "COEX · Hongdae · Yeonnam-dong",
+      tag: "Last full day",
+      desc: "Starfield Library when it opens at 10:30, Bongeunsa and a halal lunch at COEX, then west to Hongdae for shops and photo booths, and Yeonnam-dong for cafés. The mildest day of the trip.",
+      notes: [
+        "09:40 Line 2 Chungjeongno → Samseong, ~40 min, no change",
+        "10:30 Starfield Library opens · 11:10 Gangnam Style statue · 11:25 Bongeunsa (5 min walk)",
+        "12:15 Halal lunch at Kervan, COEX Mall B1",
+        "13:15 To Hongdae: Line 2 direct ~45 min, or taxi 35–50 min (~₩25,000–30,000 per car, ~S$24–29)",
+        "14:00 Kakao Friends, AK& Hongdae, photo booths, strawberry desserts",
+        "15:30 Yeonnam-dong + Gyeongui Line Forest Park, 10–15 min walk",
+        "18:00 Halal dinner in Hongdae · Line 2 home, 4 stops",
+        "Pack tonight and be in bed early: the airport van comes about 05:00"
+      ],
+      kind: "mid",
+      place: "Seoul",
+      wx: "cold",
+      hi: "6°",
+      lo: "−2°",
+      label: "COEX + Hongdae",
+      short: "HGD",
+      sug: [
+        ["[Starfield Library, COEX](https://map.naver.com/p/search/%EB%B3%84%EB%A7%88%EB%8B%B9%20%EB%8F%84%EC%84%9C%EA%B4%80)", "Free, 10:30–22:00 every day. Some guides still say 10:00."],
+        ["Halal lunch · [Kervan COEX](https://map.naver.com/p/search/%EC%BC%80%EB%A5%B4%EB%B0%98%20%EC%BD%94%EC%97%91%EC%8A%A4)", "Turkish, H105 on B1. Weekends 11:00–22:00 with no afternoon break. Muslim-owned, no pork or alcohol."],
+        ["[Hongdae](https://map.naver.com/p/search/%ED%99%8D%EB%8C%80) + [Yeonnam-dong](https://map.naver.com/p/search/%EC%97%B0%EB%82%A8%EB%8F%99)", "Shops and photo booths the kids will love. Halal dinner at [Busanjib Hongdae](https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%EC%A7%91%20%ED%99%8D%EB%8C%80) or [Halal Stacks](https://map.naver.com/p/search/%ED%95%A0%EB%9E%84%EC%8A%A4%ED%83%9D%EC%8A%A4%20%ED%99%8D%EB%8C%80)."],
+        ["[Bongeunsa Temple](https://map.naver.com/p/search/%EB%B4%89%EC%9D%80%EC%82%AC)", "Free, 5 min walk from COEX."],
+        ["Optional · [Ttukseom Hangang sled hill](https://map.naver.com/p/search/%EB%9A%9D%EC%84%AC%ED%95%9C%EA%B0%95%EA%B3%B5%EC%9B%90%20%EB%88%88%EC%8D%B0%EB%A7%A4%EC%9E%A5)", "More snow play if Snowy Land disappoints: ₩6,000 (~S$6), 09:00–17:00, slopes shut 12:00–13:00. From COEX take Line 2 to Konkuk Univ., then Line 7 one stop. It would replace Hongdae’s afternoon."],
+        ["Optional · [Gwanghwamun light show](https://map.naver.com/p/search/%EA%B4%91%ED%99%94%EB%AC%B8%EA%B4%91%EC%9E%A5)", "Free, final night, 17:30–21:30. Line 5 to Gwanghwamun, two stops from home, if anyone still has energy."]
+      ] },
 
-    { where: 'Seoul → home', tag: 'Depart', desc: 'SQ607 departs ICN 08:50, arrives SIN 14:25. An early start: leave the apartment about 05:00 to be at Incheon by 05:50 (3h before).',
-      notes: ['~05:00 Leave the apartment · ~05:50 at Incheon · 08:50 SQ607 departs', 'The 11:00 Airbnb checkout is moot — you’re gone well before it; strip the beds and message the host', 'No sightseeing — pre-dawn airport run'],
-      kind: 'easy', place: 'Seoul', wx: 'cold', hi: '2°', lo: '−6°', label: 'Fly Home', short: 'Fly Home',
-      sug: [['Nothing planned', 'Pre-dawn taxi or first AREX to Incheon.'], ['Eat at the airport', 'Nothing in the city is open at 05:00; grab breakfast airside.']] }
+    { where: "Seoul → home",
+      tag: "Depart",
+      desc: "SQ607 departs ICN Terminal 1 at 08:50, arrives SIN 14:25. An early start: leave the apartment about 05:00 to be at Incheon by 05:50 (3h before). Trains start too late for that, so pre-book a van.",
+      notes: [
+        "~05:00 Leave the apartment in a pre-booked van · ~05:50 at Incheon T1 · 08:50 SQ607 departs",
+        "Check-in is Row F, Level 3, near Gate 6 · bag drop opens 3 hours before departure",
+        "The first AREX express leaves Seoul Station at 06:00 and reaches T1 at 06:43 — a backup only",
+        "The 11:00 Airbnb checkout is moot — you’re gone well before it; strip the beds and message the host",
+        "No sightseeing — pre-dawn airport run"
+      ],
+      kind: "easy",
+      place: "Seoul",
+      wx: "cold",
+      hi: "3°",
+      lo: "0°",
+      label: "Fly Home",
+      short: "Fly Home",
+      sug: [
+        ["Pre-book the airport ride", "Seven people with bags need a large van, or two taxis at about ₩60,000–80,000 each (~S$58–78). Book it before 3 Jan."],
+        ["Eat at the airport", "Grab breakfast airside after bag drop."]
+      ] }
   ],
 
   weather: {
-    title: 'Late December Weather', col4: 'Notes',
+    title: 'Weather, 29 Dec – 4 Jan', col4: 'Notes',
     rows: [
-      { stop: 'Seoul', day: '1–3°C', night: '−5 to −8°C', rain: 'Dry cold; snow days common' },
-      { stop: 'Hongcheon / Nami', day: '−2 to 1°C', night: '−10 to −14°C', rain: 'Colder inland; snow likely' },
-      { stop: 'Incheon', day: '1–3°C', night: '−4 to −7°C', rain: 'Windy on the seafront' }
+      { stop: 'Seoul', day: '−1 to 6°C', night: '−8 to 0°C', rain: 'Dry; mildest on 3 Jan' },
+      { stop: 'Hongcheon / Nami', day: '−1 to 0°C', night: '−11°C', rain: 'Colder inland; mostly sunny' },
+      { stop: 'Incheon', day: '~3°C', night: '~−5°C', rain: 'Windy on the seafront' }
     ],
     notes: [
-      ['Real winter.', 'Daytime rarely climbs above 3°C and nights sit well below freezing. Thermal base layer, fleece, proper coat, gloves, beanie and thick socks for everyone — waterproof boots for the snow days.'],
+      ['Real winter.', 'Most days stay around freezing and nights sit well below it. Thermal base layer, fleece, proper coat, gloves, beanie and thick socks for everyone — waterproof boots for the snow days.'],
       ['Warm up often.', 'Plan a café or indoor stop every 90 minutes with the kids.'],
       ['Daylight is short.', 'Sunrise about 07:45, sunset about 17:20. Outdoor things in the middle of the day.']
     ],
-    foot: 'Long-term averages, not a forecast. Check the Korea Meteorological Administration (kma.go.kr) about a week before.'
+    foot: 'Forecast as of 22 Dec, a week or more ahead, so expect it to move. Incheon uses the Seoul forecast. Check the Korea Meteorological Administration (kma.go.kr) again on 27 or 28 Dec.'
   },
 
   costs: {
@@ -1443,9 +1586,10 @@ window.TRIP = {
       { id: 's2', name: 'SQ flights — Siti, Kyl, Kyen', note: 'redemption · ref DX6G86 · 153,000 miles + taxes · seats 74K / 74H / 75K', cat: 'flight', amt: 245.40, cur: 'SGD', who: 'F', f: 100, paid: 'F' }
     ],
     notBooked: [
-      { title: 'Private van, 30 Dec and 1 Jan', note: 'Rough guide ₩250,000–400,000 per day (~S$230–370). Get quotes.', who: 'S' },
-      { title: 'Vivaldi Park Snowy Land', note: 'Tickets for everyone — price to confirm when booking.', who: 'S' },
-      { title: 'Hanbok, Running Man, entry tickets', note: 'Hanbok S$24–38 per adult (draft), kids less. Running Man, Alpaca World, Nami, Namsan — see Day by Day.', who: 'S' }
+      { title: 'Private van, 30 Dec and 1 Jan', note: 'Rough guide ₩250,000–400,000 per day (~S$243–389). Alpaca World + Nami private tours start from S$260 on Klook. Get quotes for 7 people.', who: 'S' },
+      { title: 'Vivaldi Park Snowy Land', note: 'Weekday ₩43,000, or ₩20,000 for a child under 110 cm (~S$42 / S$19).', who: 'S' },
+      { title: 'Hanbok, Running Man, entry tickets', note: 'Hanbok S$24–38 per adult (draft), kids less. Running Man, Alpaca World, Nami, Namsan — prices under Day by Day.', who: 'S' },
+      { title: 'Airport van, 4 Jan', note: 'Pre-dawn pick-up for 7. Two taxis would be about ₩120,000–160,000 in total (~S$117–156).', who: 'S' }
     ],
     rateNote: 'KRW items are converted to SGD at this rate for the totals. Set it to what your card actually charges.'
   },
