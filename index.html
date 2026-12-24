@@ -459,11 +459,10 @@
     table.wxtable td::before { content: none; }
     table.wxtable td:first-child { display: table-cell; margin: 0; font-weight: 600; }
     table.wxtable td:last-child { font-size: 13.5px; color: var(--muted); }
-    table.wxtable { table-layout: fixed; }
+    table.wxtable { table-layout: auto; }
     table.wxtable td, table.wxtable th { overflow-wrap: normal; word-break: normal; }
-    table.wxtable th:nth-child(1) { width: 32%; }
-    table.wxtable th:nth-child(2), table.wxtable th:nth-child(3) { width: 17%; }
-    table.wxtable th:nth-child(4) { width: 34%; }
+    table.wxtable th:nth-child(2), table.wxtable th:nth-child(3) { width: 1%; }
+    table.wxtable td.num, table.wxtable th.num { padding-left: 8px; padding-right: 8px; }
     table.wxtable td:first-child { line-height: 1.3; }
     table.wxtable td:last-child { line-height: 1.4; }
   }
@@ -1295,7 +1294,7 @@
 // Seoul Trip — all trip data lives here.
 window.TRIP = {
   id: 'seoul-2027', flag: '🇰🇷', bookingsTitle: 'Flights and Stays',
-  version: '1.1', versionDate: '23 Dec 2026',
+  version: '1.1.1', versionDate: '25 Dec 2026',
   title: 'Seoul Trip', brand: 'SEL',
   subtitle: 'Winter in Seoul — Subway, Taxis and Two Van Days',
   dateLabel: 'Dec 2026 – Jan 2027',
@@ -1565,16 +1564,16 @@ window.TRIP = {
   weather: {
     title: 'Weather, 29 Dec – 4 Jan', col4: 'Notes',
     rows: [
-      { stop: 'Seoul', day: '−1 to 6°C', night: '−8 to 0°C', rain: 'Dry; mildest on 3 Jan' },
-      { stop: 'Hongcheon / Nami', day: '−1 to 0°C', night: '−11°C', rain: 'Colder inland; mostly sunny' },
-      { stop: 'Incheon', day: '~3°C', night: '~−5°C', rain: 'Windy on the seafront' }
+      { stop: 'Seoul', day: '−1 to 6°', night: '−8 to 0°', rain: 'Dry; mildest on 3 Jan' },
+      { stop: 'Hongcheon / Nami', day: '−1 to 0°', night: '−11°', rain: 'Colder inland; mostly sunny' },
+      { stop: 'Incheon', day: '3°', night: '−5°', rain: 'Windy on the seafront' }
     ],
     notes: [
       ['Real winter.', 'Most days stay around freezing and nights sit well below it. Thermal base layer, fleece, proper coat, gloves, beanie and thick socks for everyone — waterproof boots for the snow days.'],
       ['Warm up often.', 'Plan a café or indoor stop every 90 minutes with the kids.'],
       ['Daylight is short.', 'Sunrise about 07:45, sunset about 17:20. Outdoor things in the middle of the day.']
     ],
-    foot: 'Forecast as of 22 Dec, a week or more ahead, so expect it to move. Incheon uses the Seoul forecast. Check the Korea Meteorological Administration (kma.go.kr) again on 27 or 28 Dec.'
+    foot: 'All in °C. Forecast as of 22 Dec, a week or more ahead, so expect it to move. Incheon uses the Seoul forecast. Check the Korea Meteorological Administration (kma.go.kr) again on 27 or 28 Dec.'
   },
 
   costs: {
