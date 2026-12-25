@@ -1259,6 +1259,18 @@
   .subnav5.wordsub button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
   @media (max-width: 400px) { .subnav5.wordsub button { font-size: 11.5px; padding: 9px 7px; } }
 
+  /* Pre-arrival checklist */
+  .checkcount { font-family: var(--sans); font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+  .checkgroup { font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--muted); margin: 16px 0 4px; }
+  .checklist { list-style: none; margin: 0; padding: 0; }
+  .checklist li { padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .checklist li:last-child { border-bottom: 0; }
+  .checklist label { display: flex; align-items: center; gap: 12px; min-height: 32px; cursor: pointer; }
+  .checklist input { flex: 0 0 auto; width: 22px; height: 22px; margin: 0; accent-color: #2e9e5b; }
+  .checktext { font-size: 16px; font-weight: 600; line-height: 1.35; }
+  .checkdetail { margin: 2px 0 0 34px; font-size: 14px; line-height: 1.45; color: var(--muted); }
+  .checklist input:checked + .checktext { color: var(--muted); text-decoration: line-through; }
+
   /* 4. kill any curved shadow on date chips */
   .daychip { box-shadow: none !important; }
 
@@ -1294,7 +1306,7 @@
 // Seoul Trip — all trip data lives here.
 window.TRIP = {
   id: 'seoul-2027', flag: '🇰🇷', bookingsTitle: 'Flights and Stays',
-  version: '1.1.1', versionDate: '25 Dec 2026',
+  version: '1.2', versionDate: '25 Dec 2026',
   title: 'Seoul Trip', brand: 'SEL',
   subtitle: 'Winter in Seoul — Subway, Taxis and Two Van Days',
   dateLabel: 'Dec 2026 – Jan 2027',
@@ -1341,11 +1353,34 @@ window.TRIP = {
     { open: true, title: 'Vivaldi Park Snowy Land tickets', note: 'Closed on 8 Dec for warm weather; due to reopen on 22 Dec with four zones. Confirm it is open and which zones are running before paying.' },
     { open: true, title: 'Hanbok slot and Running Man Experience, 31 Dec', note: 'Both busy over New Year — book online in advance.' },
     { open: true, title: 'Airport van, 4 Jan', note: 'Pick-up about 05:00 for 7 people and bags. The first express train is too late to arrive 3 hours ahead.' },
-    { open: true, title: 'e-Arrival Card', note: 'Free, online, from 26 Dec (within 3 days of arrival). Needed by anyone without a K-ETA. Singapore passports do not need a K-ETA until 31 Dec 2027.' },
+    { open: true, title: 'Paper arrival card', note: 'The e-Arrival Card site is down until 6 Jan 2027, so fill in a paper card on the plane or at the airport. Not needed with a valid K-ETA. Singapore passports do not need a K-ETA until 31 Dec 2027.' },
     { open: true, title: 'T-money cards', note: 'One per person, incl. children. Buy at the airport convenience store on landing.' },
     { title: '4 Jan is an early departure', note: 'SQ607 leaves 08:50, so the family is gone before the 11:00 checkout — leave the apartment about 05:00. No sightseeing.' },
     { title: 'New Year’s Eve and 1 Jan', note: 'Many small restaurants close or run short hours on 1 Jan. Check every halal place on the list for that day.' }
   ],
+  // Tick-list shown on Today (until the end of day one) and at the top of Plan > Notes. Ticks stay on each phone.
+  // Keep each id stable: it is how a phone remembers its ticks.
+  checklist: {
+    title: 'Pre-Arrival Checklist',
+    foot: 'Ticks are saved on this phone only.',
+    groups: [
+      { name: 'Before you fly', items: [
+        { id: 'pen', text: 'Pack a pen and the hanok address', detail: 'For the paper arrival card: 5-14 Chungjeong-ro 4-gil, Seoul.' },
+        { id: 'data', text: 'Sort out mobile data', detail: 'SIMBA roaming or an eSIM. Set it up before you leave home.' },
+        { id: 'apps', text: 'Install Naver Map and Kakao T', detail: 'Naver Map for directions, Kakao T for taxis.' },
+        { id: 'van', text: 'Book the vans', detail: '30 Dec, 1 Jan and about 05:00 on 4 Jan for the airport. Check Snowy Land is open before paying for 30 Dec.' }
+      ] },
+      { name: 'When you land · 29 Dec, 07:25, Terminal 1', items: [
+        { id: 'card', text: 'Fill in paper arrival cards', detail: 'On the plane if the crew hands them out, otherwise before immigration. The [online card](https://www.e-arrivalcard.go.kr/portal/main/index.do) is down until 6 Jan. Not needed with a valid K-ETA.' },
+        { id: 'cash', text: 'Get some won in cash', detail: 'T-money cards and top-ups are generally cash only. About ₩100,000 (~S$97) should cover a family of four.' },
+        { id: 'tmoney', text: 'Buy a T-money card each', detail: 'CU, GS25 or 7-Eleven in the arrivals hall. ₩3,000–5,000 per card before top-up.' },
+        { id: 'kids', text: 'Register the kids’ T-money cards', detail: 'Show their passports and ask the store to register their birthdates. Ages 6–12 pay ₩550 on the subway instead of ₩1,550.' },
+        { id: 'online', text: 'Switch on mobile data', detail: 'Check that Naver Map loads before you leave the airport.' },
+        { id: 'arex', text: 'Take the AREX to Seoul Station', detail: 'All-stop: about 60 min, ~₩4,750 adult, pay by T-money. Express: 43 min, ₩13,000 adult, separate ticket.' },
+        { id: 'bags', text: 'Leave the bags at T-Luggage', detail: 'Seoul Station B1F, opens 09:00. Hanok check-in is from 15:00.' }
+      ] }
+    ]
+  },
   overviewFoot: 'Everything on this page follows the booking apps, never the emails. The stay dates and times above are from the live Airbnb reservation. Flights: S$804.20 (Fad, ref DXHZUG) + S$245.40 taxes (Siti, Kyl, Kyen, ref DX6G86, plus 153,000 KrisFlyer miles) = S$1,049.60, shown once on the outbound row. Miles are not in the S$ totals. Prices are rough and in KRW with SGD at the rate on the Costs page; opening hours and prices were rechecked on 23 Dec 2026, mostly from travel guides and listings, so confirm anything you are paying for.',
 
   maps: {
@@ -1376,7 +1411,7 @@ window.TRIP = {
       tag: "Arrive",
       desc: "SQ608 departs SIN 00:10 and lands ICN 07:25. AREX to Seoul Station, leave the bags, Namsan in the middle of the day, check in from 15:00, Myeongdong in the evening.",
       notes: [
-        "Before flying: every traveller without a K-ETA needs the free [e-Arrival Card](https://www.e-arrivalcard.go.kr/portal/main/index.do), done online from 26 Dec",
+        "Arrival card: fill in a paper one on the plane or before immigration. The [online e-Arrival Card](https://www.e-arrivalcard.go.kr/portal/main/index.do) is down until 6 Jan",
         "07:25 Land (SQ608) at Terminal 1 · immigration, bags, buy T-money cards",
         "09:00–10:15 AREX to Seoul Station; T-Luggage counter on B1F between Exits 1 and 2, open 09:00–22:00",
         "10:30 Breakfast, then taxi to the Namsan Cable Car",
@@ -2012,13 +2047,39 @@ window.TRIP = {
   function refreshPlanNotes() {
     var host = document.getElementById('psub-notes'); if (host) host.innerHTML = importantCard();
   }
+  // ---- Pre-arrival checklist: items come from T.checklist, ticks live in localStorage on this phone ----
+  function checkTicks() { try { return JSON.parse(read('checklist') || '{}') || {}; } catch (e) { return {}; } }
+  function checkCount() {
+    var t = checkTicks(), all = [];
+    ((T.checklist || {}).groups || []).forEach(function (g) { all = all.concat(g.items); });
+    return all.filter(function (x) { return t[x.id]; }).length + ' of ' + all.length;
+  }
+  function checklistCard() {
+    var C = T.checklist; if (!C || !C.groups) return '';
+    var t = checkTicks();
+    return '<div class="card checkcard"><div class="cardhead"><h2>' + esc(C.title) + '</h2><span class="checkcount" aria-live="polite">' + checkCount() + '</span></div>' +
+      C.groups.map(function (g) {
+        return '<h3 class="checkgroup">' + esc(g.name) + '</h3><ul class="checklist">' + g.items.map(function (x) {
+          return '<li><label><input type="checkbox" data-check="' + esc(x.id) + '"' + (t[x.id] ? ' checked' : '') + '><span class="checktext">' + esc(x.text) + '</span></label><p class="checkdetail">' + rich(x.detail || '') + '</p></li>';
+        }).join('') + '</ul>';
+      }).join('') + (C.foot ? '<p class="foot">' + esc(C.foot) + '</p>' : '') + '</div>';
+  }
+  document.addEventListener('change', function (e) {
+    var id = e.target && e.target.getAttribute && e.target.getAttribute('data-check'); if (!id) return;
+    var t = checkTicks(); if (e.target.checked) t[id] = 1; else delete t[id];
+    store('checklist', JSON.stringify(t));
+    // The same list is on Today and on Plan > Notes, so keep both in step.
+    Array.prototype.forEach.call(document.querySelectorAll('[data-check="' + id + '"]'), function (b) { b.checked = !!t[id]; });
+    Array.prototype.forEach.call(document.querySelectorAll('.checkcount'), function (c) { c.textContent = checkCount(); });
+  });
+
   function importantCard() {
     var li = [], canEd = canEditNotes();
     (T.todo || []).forEach(function (td) { li.push(noteLi({ text: td.title, detail: td.note, prio: td.open ? 'high' : 'normal' }, false)); });
     notesList().forEach(function (x) { li.push(noteLi(x, canEd)); });
     var body = li.length ? '<ul class="items">' + li.join('') + '</ul>' : '<p class="emptymsg">Nothing yet. Tap + to add a note for everyone.</p>';
     var lock = (SB_LIVE && !editPass()) ? '<p class="foot">Showing everyone’s notes. To add or edit, unlock on the Travellers tab (same passcode).</p>' : '';
-    return '<div class="card"><div class="cardhead"><h2>Notes</h2><button class="addbtn small" data-addidea="notes" aria-label="Add a note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>' + body + lock + '</div>';
+    return checklistCard() + '<div class="card"><div class="cardhead"><h2>Notes</h2><button class="addbtn small" data-addidea="notes" aria-label="Add a note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>' + body + lock + '</div>';
   }
 
 
@@ -2279,6 +2340,7 @@ window.TRIP = {
       var isDrive = /→|->|—/.test(day.where) && day.kind !== 'rest';
       if (isDrive) h += '<p style="margin-top:2px"><span class="drive-chip ' + day.kind + '">' + esc(day.tag || 'Drive') + '</span></p>';
       h += '<p class="now-sub" style="margin-top:8px">' + rich(day.desc) + '</p><button class="linkbtn" data-screen="plan">See the full day →</button></div>';
+      if (i === 0) h += checklistCard(); // landing day
       // Card 2 — Stays (split vertically when families differ)
       var stays = staysFor(i);
       if (stays.length) {
@@ -2294,6 +2356,7 @@ window.TRIP = {
       // Before the trip: no "today" exists yet. Prep-focused screen — getting ready, not day one.
       h += '<div class="now-label">Getting Ready</div>';
       h += '<div class="card"><p class="now-sub">Trip starts <b>' + fmtDate(start) + '</b>. Add ideas and jot down anything to sort before you go — the day-by-day plan is on the <button class="inlinelink" data-screen="plan">Plan</button> tab.</p></div>';
+      h += checklistCard();
       h += suggestionsCard(null);
       h += notesCard(null);
       h += fxCard();
