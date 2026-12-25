@@ -1299,7 +1299,7 @@
 // Seoul Trip — all trip data lives here.
 window.TRIP = {
   id: 'seoul-2027', flag: '🇰🇷', bookingsTitle: 'Flights and Stays',
-  version: '1.3', versionDate: '25 Dec 2026',
+  version: '1.3.1', versionDate: '25 Dec 2026',
   title: 'Seoul Trip', brand: 'SEL',
   subtitle: 'Winter in Seoul — Subway, Taxis and Two Van Days',
   dateLabel: 'Dec 2026 – Jan 2027',
@@ -1330,7 +1330,7 @@ window.TRIP = {
 
   legsTitle: 'Transfers',
   legs: [
-    { route: 'Incheon Airport → Hanok', note: '29 Dec · SQ608 lands 07:25 · private transfer, booked on Klook', time: '~60–90 min', dist: 'private van', kind: 'easy' },
+    { route: 'Incheon Airport → Hanok', note: '29 Dec · SQ608 lands 07:25 · private transfer, booked on Klook · drop-off at 26 Chungjeong-ro 2-gil, then walk', time: '~60–90 min', dist: 'private van', kind: 'easy' },
     { route: 'Seoul → Vivaldi Park, Hongcheon', note: '30 Dec · private van — not booked', time: '~1h 30m', dist: 'each way', kind: 'long' },
     { route: 'Seoul → Alpaca World → Nami → Hongdae', note: '1 Jan · private van — not booked · holiday traffic', time: '~4h 30m', dist: 'in the van', kind: 'long' },
     { route: 'Chungjeongno → Incheon Station', note: '2 Jan · Line 2 one stop, then Line 1 to the end', time: '~1h 15m', dist: 'each way', kind: 'mid' },
@@ -1361,10 +1361,8 @@ window.TRIP = {
         { id: 'pen', text: 'Pack a pen and the hanok address', detail: 'For the paper arrival card: 5-14 Chungjeong-ro 4-gil, Seoul.' },
         { id: 'data', text: 'Sort out mobile data', detail: 'SIMBA roaming or an eSIM. Set it up before you leave home.' },
         { id: 'apps', text: 'Install Naver Map and Kakao T', detail: 'Naver Map for directions, Kakao T for taxis.' },
-        { id: 'return', text: 'Book the return airport transfer', detail: 'Mon 4 Jan, pick-up about 05:00 from the hanok to Incheon Terminal 1. 7 people and up to 7 suitcases, for SQ607 at 08:50. The Klook booking covers 29 Dec only.' },
-        { id: 'dropoff', text: 'Check the drop-off address in Klook', detail: 'It should match the hanok: 5-14 Chungjeong-ro 4-gil. Free cancellation ends 24 hours before pick-up.' },
-        { id: 'early', text: 'Ask the host about early bag drop', detail: 'You could reach the hanok around 10:00, but check-in is from 15:00.' },
-        { id: 'van', text: 'Book the day-trip vans', detail: '30 Dec and 1 Jan, for 7 people. Check Snowy Land is open before paying for 30 Dec.' }
+        { id: 'return', text: 'Book the return airport transfer', detail: 'Mon 4 Jan, pick-up about 05:00 at [26 Chungjeong-ro 2-gil](https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%B6%A9%EC%A0%95%EB%A1%9C2%EA%B8%B8%2026), as cars can’t reach the hanok. To Incheon Terminal 1 with 7 people and up to 7 suitcases, for SQ607 at 08:50. The Klook booking covers 29 Dec only.' },
+        { id: 'van', text: 'Book the day-trip vans', detail: '30 Dec and 1 Jan, for 7 people. Give the same pick-up point, [26 Chungjeong-ro 2-gil](https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%B6%A9%EC%A0%95%EB%A1%9C2%EA%B8%B8%2026). Check Snowy Land is open before paying for 30 Dec.' }
       ] },
       { name: 'When you land · 29 Dec, 07:25, Terminal 1', items: [
         { id: 'card', text: 'Fill in paper arrival cards', detail: 'On the plane if the crew hands them out, otherwise before immigration. The [online card](https://www.e-arrivalcard.go.kr/portal/main/index.do) is down until 6 Jan. Not needed with a valid K-ETA.' },
@@ -1373,7 +1371,7 @@ window.TRIP = {
         { id: 'kids', text: 'Register the kids’ T-money cards', detail: 'Show their passports and ask the store to register their birthdates. Ages 6–12 pay ₩550 on the subway instead of ₩1,550.' },
         { id: 'online', text: 'Switch on mobile data', detail: 'Check that Naver Map loads before you leave the airport.' },
         { id: 'driver', text: 'Meet the transfer driver', detail: 'At the arrivals hall exit. Keep your phone on, as the driver will message you. The free wait is 90 minutes from landing, so be there by about 08:55. Details are in the Klook app.' },
-        { id: 'bagdrop', text: 'Drop the bags', detail: 'At the hanok if the host agrees, otherwise at T-Luggage in Seoul Station (B1F, 09:00–22:00), a short taxi ride away.' }
+        { id: 'bagdrop', text: 'Walk the bags to the hanok', detail: 'The van stops at [26 Chungjeong-ro 2-gil](https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%B6%A9%EC%A0%95%EB%A1%9C2%EA%B8%B8%2026) because cars can’t reach the hanok. Walk from there to [5-14 Chungjeong-ro 4-gil](https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%B6%A9%EC%A0%95%EB%A1%9C4%EA%B8%B8%205-14). The host has agreed to an early bag drop.' }
       ] }
     ]
   },
@@ -1388,7 +1386,8 @@ window.TRIP = {
     staysFoot: 'Address is from the Airbnb reservation. Check-in 15:00, checkout 11:00. Self check-in by keypad — the host sends the code near arrival.',
     legsTitle: 'Directions, Day by Day',
     legs: [
-      { route: 'Incheon Airport → Hanok', note: '29 Dec · private transfer', url: 'https://www.google.com/maps/dir/?api=1&origin=Incheon+International+Airport&destination=5-14+Chungjeong-ro+4-gil+Seoul&travelmode=driving' },
+      { route: 'Incheon Airport → Drop-off point', note: '29 Dec · private transfer to 26 Chungjeong-ro 2-gil', url: 'https://www.google.com/maps/dir/?api=1&origin=Incheon+International+Airport&destination=26+Chungjeong-ro+2-gil+Seoul&travelmode=driving' },
+      { route: 'Drop-off point → Hanok', note: 'Last stretch on foot · no car access', url: 'https://www.google.com/maps/dir/?api=1&origin=26+Chungjeong-ro+2-gil+Seoul&destination=5-14+Chungjeong-ro+4-gil+Seoul&travelmode=walking' },
       { route: 'Chungjeongno → Gyeongbokgung', note: '31 Dec · Line 5 to Gwanghwamun', url: 'https://www.google.com/maps/dir/?api=1&origin=Chungjeongno+Station+Seoul&destination=Gyeongbokgung+Palace&travelmode=transit' },
       { route: 'Chungjeongno → Incheon Station', note: '2 Jan · Line 2, then Line 1', url: 'https://www.google.com/maps/dir/?api=1&origin=Chungjeongno+Station+Seoul&destination=Incheon+Station&travelmode=transit' },
       { route: 'Chungjeongno → COEX', note: '3 Jan · Line 2 to Samseong', url: 'https://www.google.com/maps/dir/?api=1&origin=Chungjeongno+Station+Seoul&destination=COEX+Seoul&travelmode=transit' },
@@ -1405,15 +1404,15 @@ window.TRIP = {
   days: [
     { where: "Land Seoul · Namsan · Myeongdong",
       tag: "Arrive",
-      desc: "SQ608 departs SIN 00:10 and lands ICN 07:25. Booked private transfer to the hanok, drop the bags, Namsan in the middle of the day, check in from 15:00, Myeongdong in the evening.",
+      desc: "SQ608 departs SIN 00:10 and lands ICN 07:25. Booked private transfer, early bag drop at the hanok, Namsan in the middle of the day, check in from 15:00, Myeongdong in the evening.",
       notes: [
         "Arrival card: fill in a paper one on the plane or before immigration. The [online e-Arrival Card](https://www.e-arrivalcard.go.kr/portal/main/index.do) is down until 6 Jan",
         "07:25 Land (SQ608) at Terminal 1 · immigration, bags, buy T-money cards",
         "By 08:55 Meet the transfer driver at the arrivals hall exit (90 min free wait from landing) · details in the Klook app",
-        "~10:00 Reach the hanok · drop bags if the host agrees, otherwise use T-Luggage at Seoul Station (B1F, 09:00–22:00)",
+        "~10:00 Van drops you at [26 Chungjeong-ro 2-gil](https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%B6%A9%EC%A0%95%EB%A1%9C2%EA%B8%B8%2026) (no car access to the hanok) · walk the bags to [5-14 Chungjeong-ro 4-gil](https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%B6%A9%EC%A0%95%EB%A1%9C4%EA%B8%B8%205-14) · host has agreed to an early bag drop",
         "10:30 Breakfast, then taxi to the Namsan Cable Car",
         "12:00–14:00 Cable car + N Seoul Tower · 14:00 lunch",
-        "15:00 Earliest check-in (Airbnb) · back to the hanok, collecting any stored bags · keypad self check-in",
+        "15:00 Earliest check-in (Airbnb) · back to the hanok · keypad self check-in",
         "16:30–21:30 Myeongdong: street food, dinner, shopping",
         "Overnight flight then a long first day — cut Myeongdong short if the kids flag"
       ],
@@ -1574,7 +1573,7 @@ window.TRIP = {
       tag: "Depart",
       desc: "SQ607 departs ICN Terminal 1 at 08:50, arrives SIN 14:25. An early start: leave the apartment about 05:00 to be at Incheon by 05:50 (3h before). Trains start too late for that, so book the return transfer.",
       notes: [
-        "~05:00 Leave the apartment by private transfer (not booked yet) · ~05:50 at Incheon T1 · 08:50 SQ607 departs",
+        "~05:00 Private transfer from [26 Chungjeong-ro 2-gil](https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%B6%A9%EC%A0%95%EB%A1%9C2%EA%B8%B8%2026) (not booked yet; walk the bags out before then) · ~05:50 at Incheon T1 · 08:50 SQ607 departs",
         "Check-in is Row F, Level 3, near Gate 6 · bag drop opens 3 hours before departure",
         "The first AREX express leaves Seoul Station at 06:00 and reaches T1 at 06:43 — a backup only",
         "The 11:00 Airbnb checkout is moot — you’re gone well before it; strip the beds and message the host",
@@ -2061,12 +2060,15 @@ window.TRIP = {
         }).join('') + '</ul>';
       }).join('') + (C.foot ? '<p class="foot">' + esc(C.foot) + '</p>' : '') + '</details>';
   }
-  // Remember open/closed on this phone, and keep the Today and Notes copies in step. "toggle" does not bubble, so capture it.
-  document.addEventListener('toggle', function (e) {
-    var d = e.target; if (!d.classList || !d.classList.contains('checkcard') || !d.isConnected) return;
-    store('checklist-open', d.open ? '1' : '0');
-    Array.prototype.forEach.call(document.querySelectorAll('.checkcard'), function (c) { if (c.open !== d.open) c.open = d.open; });
-  }, true);
+  // Open/closed is remembered on this phone and shared by the Today and Notes copies. Handled on click, not on the
+  // "toggle" event: toggle fires late, so a re-render in between would bring back the old state.
+  document.addEventListener('click', function (e) {
+    var sum = e.target.closest && e.target.closest('.checkcard > summary'); if (!sum) return;
+    e.preventDefault();
+    var open = !sum.parentNode.open;
+    store('checklist-open', open ? '1' : '0');
+    Array.prototype.forEach.call(document.querySelectorAll('.checkcard'), function (c) { c.open = open; });
+  });
   document.addEventListener('change', function (e) {
     var id = e.target && e.target.getAttribute && e.target.getAttribute('data-check'); if (!id) return;
     var t = checkTicks(); if (e.target.checked) t[id] = 1; else delete t[id];
