@@ -1299,7 +1299,8 @@
 // Seoul Trip — all trip data lives here.
 window.TRIP = {
   id: 'seoul-2027', flag: '🇰🇷', bookingsTitle: 'Flights and Stays',
-  version: '1.3.2', versionDate: '25 Dec 2026',
+  bookingsNote: 'Also booked: the 29 Dec airport transfer (Klook, driver assigned) and two 7-day SK Telecom SIM cards (Trazy, collect at Terminal 1). The 4 Jan return transfer is not booked.',
+  version: '1.4', versionDate: '28 Dec 2026',
   title: 'Seoul Trip', brand: 'SEL',
   subtitle: 'Winter in Seoul — Subway, Taxis and Two Van Days',
   dateLabel: 'Dec 2026 – Jan 2027',
@@ -1320,7 +1321,7 @@ window.TRIP = {
     { label: 'Cost', dyn: 'cost', go: 'tab-4' }
   ],
 
-  banner: '<b>Flights and accommodation are booked. The day trips are not.</b> Snowy Land (30 Dec) closed on 8 Dec for warm weather and was due to reopen on 22 Dec with four zones only, so check it is open before paying. Still to book: vans for 30 Dec and 1 Jan, the return airport transfer for 4 Jan, the hanbok slot and Running Man. The Cheng family’s own flights are not on record here.',
+  banner: '<b>Flights, the hanok, the arrival transfer and two SIM cards are booked. The day trips are not.</b> Snowy Land (30 Dec) is listed with four zones only, so call to confirm before paying. Snow or sleet is forecast on 31 Dec, then bitter cold from 1 Jan. Still to book: vans for 30 Dec and 1 Jan, the return airport transfer for 4 Jan, the hanbok slot and Running Man. The Cheng family’s own flights are not on record here.',
 
   bookings: [
     { kind: 'flight', title: 'SQ608 — outbound', sub: 'SIN → ICN · 00:10 → 07:25 · Economy · fare below covers both bookings, round trip', dates: '29 Dec (Tue)', cost: 1049.60, ref: 'DXHZUG / DX6G86', who: 'F' },
@@ -1330,7 +1331,7 @@ window.TRIP = {
 
   legsTitle: 'Transfers',
   legs: [
-    { route: 'Incheon Airport → Hanok', note: '29 Dec · SQ608 lands 07:25 · private transfer, booked on Klook · drop-off at 26 Chungjeong-ro 2-gil, then walk', time: '~60–90 min', dist: 'private van', kind: 'easy' },
+    { route: 'Incheon Airport → Hanok', note: '29 Dec · SQ608 lands 07:25 · private transfer, booked on Klook, driver assigned · drop-off at 26 Chungjeong-ro 2-gil, then walk', time: '~60–90 min', dist: 'private van', kind: 'easy' },
     { route: 'Seoul → Vivaldi Park, Hongcheon', note: '30 Dec · private van — not booked', time: '~1h 30m', dist: 'each way', kind: 'long' },
     { route: 'Seoul → Alpaca World → Nami → Hongdae', note: '1 Jan · private van — not booked · holiday traffic', time: '~4h 30m', dist: 'in the van', kind: 'long' },
     { route: 'Chungjeongno → Incheon Station', note: '2 Jan · Line 2 one stop, then Line 1 to the end', time: '~1h 15m', dist: 'each way', kind: 'mid' },
@@ -1343,7 +1344,7 @@ window.TRIP = {
     { open: true, title: 'Cheng family flights', note: 'Only the Fad family’s SQ bookings are on record here (SQ608/SQ607, refs DXHZUG and DX6G86). Add the Cheng family’s flights, seats and fare when known.' },
     { open: true, title: 'Cheng family ages', note: 'Chris, Ain and Isa are on the traveller list without ages. Add them — the draft’s age notes (7, 9, toddler) don’t line up with the roster, so the kid-suitability notes may need a tweak once ages are set.' },
     { open: true, title: 'Private van, 30 Dec and 1 Jan', note: 'Not booked. Ask for a van that seats 7 and for child seats. Cheaper option for 30 Dec: a shuttle from Hongik Univ. Stn Exit 8 (07:00) or Euljiro 1-ga Exit 8 (07:30), back about 20:00.' },
-    { open: true, title: 'Vivaldi Park Snowy Land tickets', note: 'Closed on 8 Dec for warm weather; due to reopen on 22 Dec with four zones. Confirm it is open and which zones are running before paying.' },
+    { open: true, title: 'Vivaldi Park Snowy Land tickets', note: 'Trazy lists four zones only: Snowy Mini, Kids, New Kids and Sack Racing. Call to confirm it is open before paying.' },
     { open: true, title: 'Hanbok slot and Running Man Experience, 31 Dec', note: 'Both busy over New Year — book online in advance.' },
     { open: true, title: 'Return airport transfer, 4 Jan', note: 'Not booked. Pick-up about 05:00 for 7 people and bags. The first express train is too late to arrive 3 hours ahead.' },
     { open: true, title: 'Paper arrival card', note: 'The e-Arrival Card site is down until 6 Jan 2027, so fill in a paper card on the plane or at the airport. Not needed with a valid K-ETA. Singapore passports do not need a K-ETA until 31 Dec 2027.' },
@@ -1359,8 +1360,8 @@ window.TRIP = {
     groups: [
       { name: 'Before you fly', items: [
         { id: 'pen', text: 'Pack a pen and the hanok address', detail: 'For the paper arrival card: 5-14 Chungjeong-ro 4-gil, Seoul.' },
-        { id: 'print', text: 'Print the Klook and SIM bookings', detail: 'The Klook airport transfer confirmation, and the SK Telecom SIM voucher if you order that SIM.' },
-        { id: 'data', text: 'Sort out mobile data', detail: 'SIMBA roaming or an eSIM. Set it up before you leave home.' },
+        { id: 'print', text: 'Print the Klook and SIM bookings', detail: 'The Klook airport transfer confirmation, and the Trazy email titled “Final Voucher” for the two SIM cards. The SIM counter needs the voucher and the passport of the person who booked.' },
+        { id: 'simready', text: 'Get two phones ready for the SIMs', detail: 'Check both phones are unlocked and take a physical SIM, and pack a SIM pin. Everyone else needs roaming or a hotspot.' },
         { id: 'apps', text: 'Install Naver Map and Kakao T', detail: 'Naver Map for directions, Kakao T for taxis.' },
         { id: 'return', text: 'Book the return airport transfer', detail: 'Mon 4 Jan, pick-up about 05:00 at [26 Chungjeong-ro 2-gil](https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%B6%A9%EC%A0%95%EB%A1%9C2%EA%B8%B8%2026), as cars can’t reach the hanok. To Incheon Terminal 1 with 7 people and up to 7 suitcases, for SQ607 at 08:50. The Klook booking covers 29 Dec only.' },
         { id: 'van', text: 'Book the day-trip vans', detail: '30 Dec and 1 Jan, for 7 people. Give the same pick-up point, [26 Chungjeong-ro 2-gil](https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%B6%A9%EC%A0%95%EB%A1%9C2%EA%B8%B8%2026). Check Snowy Land is open before paying for 30 Dec.' }
@@ -1370,9 +1371,9 @@ window.TRIP = {
         { id: 'cash', text: 'Get some won in cash', detail: 'T-money cards and top-ups are generally cash only. About ₩100,000 (~S$97) should cover a family of four.' },
         { id: 'tmoney', text: 'Buy a T-money card each', detail: 'CU, GS25 or 7-Eleven in the arrivals hall, before you leave with the driver. ₩3,000–5,000 per card before top-up.' },
         { id: 'kids', text: 'Register the kids’ T-money cards', detail: 'Show their passports and ask the store to register their birthdates. Ages 6–12 pay ₩550 on the subway instead of ₩1,550.' },
-        { id: 'online', text: 'Switch on mobile data', detail: 'Check that Naver Map loads before you leave the airport.' },
-        { id: 'driver', text: 'Meet the transfer driver', detail: 'At the arrivals hall exit. Keep your phone on, as the driver will message you. The free wait is 90 minutes from landing, so be there by about 08:55. Details are in the Klook app.' },
-        { id: 'bagdrop', text: 'Walk the bags to the hanok', detail: 'The van stops at [26 Chungjeong-ro 2-gil](https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%B6%A9%EC%A0%95%EB%A1%9C2%EA%B8%B8%2026) because cars can’t reach the hanok. Walk from there to [5-14 Chungjeong-ro 4-gil](https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%B6%A9%EC%A0%95%EB%A1%9C4%EA%B8%B8%205-14). The host has agreed to an early bag drop.' }
+        { id: 'sim', text: 'Collect the two SIM cards', detail: 'SK Telecom counter on 1F arrivals, Terminal 1: opposite Exit 13 (24 hours) or Exit 2 (06:00–22:00). Show the voucher and passport. Message the driver before swapping SIMs, as they have your Singapore number. You activate the SIMs yourself with the leaflet, so check Naver Map loads before you leave.' },
+        { id: 'driver', text: 'Meet the transfer driver', detail: 'Driver assigned; name, car and contact link are in the Klook app and email. The free wait is 90 minutes from landing, so be at the arrivals hall exit by about 08:55.' },
+        { id: 'bagdrop', text: 'Walk the bags to the hanok', detail: 'The van stops at [26 Chungjeong-ro 2-gil](https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%B6%A9%EC%A0%95%EB%A1%9C2%EA%B8%B8%2026) because cars can’t reach the hanok. Walk 1–2 minutes down the alley to [5-14 Chungjeong-ro 4-gil](https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%B6%A9%EC%A0%95%EB%A1%9C4%EA%B8%B8%205-14). The host has agreed to an early bag drop.' }
       ] }
     ]
   },
@@ -1408,8 +1409,9 @@ window.TRIP = {
       desc: "SQ608 departs SIN 00:10 and lands ICN 07:25. Booked private transfer, early bag drop at the hanok, Namsan in the middle of the day, check in from 15:00, Myeongdong in the evening.",
       notes: [
         "Arrival card: fill in a paper one on the plane or before immigration. The [online e-Arrival Card](https://www.e-arrivalcard.go.kr/portal/main/index.do) is down until 6 Jan",
-        "07:25 Land (SQ608) at Terminal 1 · immigration, bags, buy T-money cards",
-        "By 08:55 Meet the transfer driver at the arrivals hall exit (90 min free wait from landing) · details in the Klook app",
+        "07:25 Land (SQ608) at Terminal 1 · immigration, bags, message the driver",
+        "Collect the two SIM cards on 1F arrivals, opposite Exit 13 or Exit 2 (voucher + passport) · buy T-money cards",
+        "By 08:55 Meet the transfer driver at the arrivals hall exit (90 min free wait from landing) · driver assigned, details in the Klook app",
         "~10:00 Van drops you at [26 Chungjeong-ro 2-gil](https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%B6%A9%EC%A0%95%EB%A1%9C2%EA%B8%B8%2026) (no car access to the hanok) · walk the bags to [5-14 Chungjeong-ro 4-gil](https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%B6%A9%EC%A0%95%EB%A1%9C4%EA%B8%B8%205-14) · host has agreed to an early bag drop",
         "10:30 Breakfast, then taxi to the Namsan Cable Car",
         "12:00–14:00 Cable car + N Seoul Tower · 14:00 lunch",
@@ -1419,21 +1421,22 @@ window.TRIP = {
       ],
       kind: "easy",
       place: "Seoul",
-      wx: "cold",
-      hi: "0°",
-      lo: "−7°",
+      wx: "sun",
+      hi: "2°",
+      lo: "−6°",
       label: "Land · Namsan",
       short: "Land",
       sug: [
         ["[Namsan Cable Car](https://map.naver.com/p/search/%EB%82%A8%EC%82%B0%EC%BC%80%EC%9D%B4%EB%B8%94%EC%B9%B4) + [N Seoul Tower](https://map.naver.com/p/search/N%EC%84%9C%EC%9A%B8%ED%83%80%EC%9B%8C)", "Cable car ₩15,000 adult / ₩11,500 child return (~S$15 / S$11), 10:00–23:00. Observatory is a separate ₩29,000 / ₩23,000 (~S$28 / S$22) — the terrace and view outside are free, so skip it if it’s hazy."],
         ["Halal dinner in [Myeongdong](https://map.naver.com/p/search/%EB%AA%85%EB%8F%99)", "[Busanjib KBBQ](https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%EC%A7%91%20%EB%AA%85%EB%8F%998%EA%B8%B8%2011-8) (BBQ, no alcohol), [BSJ Chicken & Wok](https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EB%AA%85%EB%8F%999%EA%B8%B8%207), [Namsan Garden](https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%ED%87%B4%EA%B3%84%EB%A1%9C24%EA%B8%B8%2013-8) (BBQ), or [Kampungku](https://map.naver.com/p/search/%EC%BA%84%ED%92%8D%EC%BF%A0) (Malaysian, to about 21:00)."],
-        ["Airport transfer · booked", "Private van for 7 on Klook, with 7 suitcases and one child seat. The driver tracks SQ608 and waits 90 minutes free from landing. You asked for 30–45 extra minutes to buy T-money and mobile data."],
+        ["Airport transfer · booked", "Private van for 7 on Klook, with 7 suitcases and one child seat. Driver assigned. They track SQ608 and wait 90 minutes free from landing. You asked for 30–45 extra minutes at the airport."],
+        ["SIM cards · booked", "Two 7-day SK Telecom SIMs from Trazy, for pick-up at Terminal 1 on 29 Dec. Unlimited data, slowed to 5 Mbps after 1 GB in a day."],
         ["Optional · [Seoul Lantern Festival](https://map.naver.com/p/search/%EC%B2%AD%EA%B3%84%EA%B4%91%EC%9E%A5)", "Free, 18:00–23:00 along Cheonggyecheon stream, about 10–15 min walk from Myeongdong. Runs to 31 Jan, so any evening works."]
       ] },
 
     { where: "Vivaldi Park Snowy Land",
       tag: "Van 1h 30m each way",
-      desc: "Snow day in Hongcheon, Gangwon. Private van there and back, home by 17:00, dinner in Itaewon. Snowy Land shut on 8 Dec for warm weather and was due to reopen on 22 Dec with four zones only, so check before paying.",
+      desc: "Snow day in Hongcheon, Gangwon. Private van there and back, home by 17:00, dinner in Itaewon. Snowy Land shut on 8 Dec for warm weather and is now listed with four zones only, so call before paying. Dry and cold, with cloud building in the afternoon.",
       notes: [
         "Check Snowy Land is open and which zones are running before you pay: Sono booking centre +82-1588-4888, 09:00–18:00",
         "07:00 Private van pickup — not booked",
@@ -1442,17 +1445,17 @@ window.TRIP = {
         "17:00–18:30 Rest, shower, warm up",
         "18:30 Line 5 to Gongdeok (2 stops), Line 6 to Itaewon (4 stops)",
         "19:00–21:30 Dinner, stroll, dessert",
-        "Forecast low is −11°C — every layer, waterproof boots, gloves"
+        "About −10°C first thing, up to 2°C by afternoon — every layer, waterproof boots, gloves"
       ],
       kind: "long",
       place: "Hongcheon",
-      wx: "snow",
-      hi: "−1°",
-      lo: "−11°",
+      wx: "part",
+      hi: "2°",
+      lo: "−10°",
       label: "Vivaldi Park Snow Day",
       short: "SNOW",
       sug: [
-        ["[Vivaldi Park Snowy Land](https://map.naver.com/p/search/%EB%B9%84%EB%B0%9C%EB%94%94%ED%8C%8C%ED%81%AC%20%EC%8A%A4%EB%85%B8%EC%9C%84%EB%9E%9C%EB%93%9C)", "Weekday ₩43,000, or ₩20,000 for a child under 110 cm (~S$42 / S$19). Due to reopen with Snowy Mini, Kids, New Kids and one racing hill. The faster racing hill needs 120 cm, the slower one 110 cm."],
+        ["[Vivaldi Park Snowy Land](https://map.naver.com/p/search/%EB%B9%84%EB%B0%9C%EB%94%94%ED%8C%8C%ED%81%AC%20%EC%8A%A4%EB%85%B8%EC%9C%84%EB%9E%9C%EB%93%9C)", "Weekday ₩43,000, or ₩20,000 for a child under 110 cm (~S$42 / S$19). Trazy lists only Snowy Mini, Kids, New Kids and Sack Racing as running. Sack Racing needs 120 cm. The bigger hills, tornado and rafting are not listed."],
         ["Shuttle instead of the van", "[Trazy](https://www.trazy.com/experience/detail/vivaldi-park-snowyland-1day-ski-tour) picks up at Hongik Univ. Stn Exit 8 (07:00) or Euljiro 1-ga Exit 8 (07:30). It leaves the park at 18:00 and is back about 20:00, so Itaewon dinner drops out."],
         ["Halal dinner in [Itaewon](https://map.naver.com/p/search/%EC%9D%B4%ED%83%9C%EC%9B%90)", "[EID Halal Korean Food](https://map.naver.com/p/search/%EC%9D%B4%EB%93%9C%20%EC%9D%B4%ED%83%9C%EC%9B%90) (Korean, kitchen closes about 21:00), [Petra](https://map.naver.com/p/search/%ED%8E%98%ED%8A%B8%EB%9D%BC%20%EC%9D%B4%ED%83%9C%EC%9B%90) (Jordanian) or [Kervan Itaewon](https://map.naver.com/p/search/%EC%BC%80%EB%A5%B4%EB%B0%98%20%EC%9D%B4%ED%83%9C%EC%9B%90) (Turkish)."],
         ["Backup · [Ttukseom Hangang sled hill](https://map.naver.com/p/search/%EB%9A%9D%EC%84%AC%ED%95%9C%EA%B0%95%EA%B3%B5%EC%9B%90%20%EB%88%88%EC%8D%B0%EB%A7%A4%EC%9E%A5)", "If Snowy Land stays limited, this city sled hill opens 31 Dec, too late for today but easy on 3 Jan. ₩6,000 (~S$6), 09:00–17:00, slopes shut 12:00–13:00."],
@@ -1463,6 +1466,7 @@ window.TRIP = {
       tag: "New Year’s Eve",
       desc: "Hanbok and Gyeongbokgung in the morning, Bukchon and Insadong midday, the DDP light show from 18:00, home by 20:30 for New Year’s Eve in.",
       notes: [
+        "Snow or sleet likely from the morning, then turning much colder at night. Take umbrellas and waterproof shoes; if it’s heavy, do Insadong and Running Man first and keep the palace short",
         "08:30 Line 5 Chungjeongno → Gwanghwamun (2 stops), then 10–15 min walk",
         "09:00 Hanbok pick-up · 09:15–12:00 Gyeongbokgung (09:00–17:00, last entry 16:00) · 12:00 return hanbok",
         "12:30 Bukchon, then 15–25 min walk downhill to Insadong",
@@ -1475,8 +1479,8 @@ window.TRIP = {
       ],
       kind: "mid",
       place: "Seoul",
-      wx: "cold",
-      hi: "−1°",
+      wx: "snow",
+      hi: "2°",
       lo: "−8°",
       label: "NYE · Palace Day",
       short: "NYE",
@@ -1492,6 +1496,7 @@ window.TRIP = {
       tag: "Van day · public holiday",
       desc: "New Year’s Day. Van out to Alpaca World and Nami Island, then straight to Hongdae for dinner. Both list 1 Jan as a normal opening day, but confirm Alpaca World by phone.",
       notes: [
+        "Bitter cold: about −14°C early and −8°C at best, with strong wind. Roads may be icy after the snow on 31 Dec, so call Alpaca World before leaving and keep outdoor spells short",
         "08:00 Private van pickup — not booked. Charters are usually 10 hours, so ending in Hongdae by 17:30 fits",
         "10:00–12:00 Alpaca World, Hongcheon (10:00–18:00, last entry 16:30)",
         "12:15 Van to Nami (~1h) · 13:15 ferry across",
@@ -1503,8 +1508,8 @@ window.TRIP = {
       kind: "long",
       place: "Nami",
       wx: "cold",
-      hi: "0°",
-      lo: "−11°",
+      hi: "−8°",
+      lo: "−14°",
       label: "Alpaca World + Nami",
       short: "NAMI",
       sug: [
@@ -1518,6 +1523,7 @@ window.TRIP = {
       tag: "Train 1h 15m each way",
       desc: "Day trip by subway: Chinatown and Fairy Tale Village in the morning, Wolmido and the Sea Train after lunch, back in Seoul by 17:30.",
       notes: [
+        "Still very cold, around −12°C early and −4°C at best, and windy by the sea. Keep the Wolmido seafront short",
         "08:40 Line 2 Chungjeongno → City Hall (1 stop), change to Line 1",
         "Line 1: board an Incheon-bound train (not Cheonan or Sinchang) and ride to the end, ~1h 10m",
         "10:00 Chinatown · 11:30 Songwol-dong Fairy Tale Village next door",
@@ -1529,8 +1535,8 @@ window.TRIP = {
       kind: "long",
       place: "Incheon",
       wx: "cold",
-      hi: "3°",
-      lo: "−5°",
+      hi: "−4°",
+      lo: "−12°",
       label: "Incheon Day Trip",
       short: "INC",
       sug: [
@@ -1543,7 +1549,7 @@ window.TRIP = {
 
     { where: "COEX · Hongdae · Yeonnam-dong",
       tag: "Last full day",
-      desc: "Starfield Library when it opens at 10:30, Bongeunsa and a halal lunch at COEX, then west to Hongdae for shops and photo booths, and Yeonnam-dong for cafés. The mildest day of the trip.",
+      desc: "Starfield Library when it opens at 10:30, Bongeunsa and a halal lunch at COEX, then west to Hongdae for shops and photo booths, and Yeonnam-dong for cafés. Cold and cloudy with a chance of light snow, so the indoor morning at COEX suits it.",
       notes: [
         "09:40 Line 2 Chungjeongno → Samseong, ~40 min, no change",
         "10:30 Starfield Library opens · 11:10 Gangnam Style statue · 11:25 Bongeunsa (5 min walk)",
@@ -1556,9 +1562,9 @@ window.TRIP = {
       ],
       kind: "mid",
       place: "Seoul",
-      wx: "cold",
-      hi: "6°",
-      lo: "−2°",
+      wx: "cloud",
+      hi: "−1°",
+      lo: "−12°",
       label: "COEX + Hongdae",
       short: "HGD",
       sug: [
@@ -1582,9 +1588,9 @@ window.TRIP = {
       ],
       kind: "easy",
       place: "Seoul",
-      wx: "cold",
-      hi: "3°",
-      lo: "0°",
+      wx: "part",
+      hi: "0°",
+      lo: "−6°",
       label: "Fly Home",
       short: "Fly Home",
       sug: [
@@ -1596,16 +1602,18 @@ window.TRIP = {
   weather: {
     title: 'Weather, 29 Dec – 4 Jan', col4: 'Notes',
     rows: [
-      { stop: 'Seoul', day: '−1 to 6°', night: '−8 to 0°', rain: 'Dry; mildest on 3 Jan' },
-      { stop: 'Hongcheon / Nami', day: '−1 to 0°', night: '−11°', rain: 'Colder inland; mostly sunny' },
-      { stop: 'Incheon', day: '3°', night: '−5°', rain: 'Windy on the seafront' }
+      { stop: 'Seoul', day: '−7 to 2°', night: '−12°', rain: 'Coldest 1–3 Jan; snow or sleet 31 Dec' },
+      { stop: 'Hongcheon', day: '2°', night: '−10°', rain: '30 Dec; dry, cloud later' },
+      { stop: 'Nami', day: '−8°', night: '−14°', rain: '1 Jan; clear, strong wind' },
+      { stop: 'Incheon', day: '−4°', night: '−12°', rain: '2 Jan; windy on the seafront' }
     ],
     notes: [
-      ['Real winter.', 'Most days stay around freezing and nights sit well below it. Thermal base layer, fleece, proper coat, gloves, beanie and thick socks for everyone — waterproof boots for the snow days.'],
+      ['Two halves.', 'Around 2°C by day until 31 Dec, then a sharp drop: 1 Jan may not get above −8°C outside Seoul, with strong wind. Pavements and roads may be icy.'],
+      ['Real winter.', ' Thermal base layer, fleece, proper coat, gloves, beanie and thick socks for everyone — waterproof boots for the snow days.'],
       ['Warm up often.', 'Plan a café or indoor stop every 90 minutes with the kids.'],
       ['Daylight is short.', 'Sunrise about 07:45, sunset about 17:20. Outdoor things in the middle of the day.']
     ],
-    foot: 'All in °C. Forecast as of 22 Dec, a week or more ahead, so expect it to move. Incheon uses the Seoul forecast. Check the Korea Meteorological Administration (kma.go.kr) again on 27 or 28 Dec.'
+    foot: 'All in °C. Forecast as of 28 Dec, rounded from several forecasts. 31 Dec onwards can still move, so check the Korea Meteorological Administration (kma.go.kr) again on 30 Dec. Incheon uses the Seoul forecast; Hongcheon and Nami use nearby Chuncheon.'
   },
 
   costs: {
