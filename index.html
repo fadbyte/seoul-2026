@@ -918,11 +918,13 @@
   .toggle-row .viewtoggle { margin-left: 0; }
 
   /* Date strip: weekday over date */
-  .chiprow { display: flex; gap: 6px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding-bottom: 10px; position: relative; z-index: 2; background: var(--bg); }
+  .chiprow { display: flex; gap: 6px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding-bottom: 10px; position: relative; z-index: 2; background: var(--card); }
   .chiprow::-webkit-scrollbar { display: none; }
-  .daychip { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 1px; text-decoration: none; background: var(--field); border-radius: 12px; padding: 7px 11px; min-width: 42px; }
+  .daychip { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 1px; text-decoration: none; background: var(--field); border: 0; border-radius: 12px; padding: 7px 11px; min-width: 42px; cursor: pointer; }
   .daychip .dc-dow { font-family: var(--sans); font-size: 10px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .02em; }
   .daychip .dc-num { font-family: var(--sans); font-size: 15px; font-weight: 700; color: var(--ink); }
+  .daychip[aria-current="true"] { background: var(--accent); }
+  .daychip[aria-current="true"] .dc-dow, .daychip[aria-current="true"] .dc-num { color: var(--on-accent); }
 
   /* Plain importance marks (no disc) */
   .prioic-plain { font-family: var(--sans); font-weight: 800; flex: 0 0 auto; margin-right: 2px; }
@@ -1312,7 +1314,7 @@
 window.TRIP = {
   id: 'seoul-2027', flag: '🇰🇷', bookingsTitle: 'Flights and Stays',
   bookingsNote: 'Also booked: the 29 Dec airport transfer (Klook, driver assigned) and two 7-day SK Telecom SIM cards (Trazy, collect at Terminal 1). The 4 Jan return transfer is not booked.',
-  version: '1.5', versionDate: '28 Dec 2026',
+  version: '1.5.1', versionDate: '28 Dec 2026',
   title: 'Seoul Trip', brand: 'SEL',
   subtitle: 'Winter in Seoul — Subway, Taxis and Two Van Days',
   dateLabel: 'Dec 2026 – Jan 2027',
@@ -2654,10 +2656,10 @@ window.TRIP = {
     // while the user free-scrolls/swipes, track which card is centred; snap on settle
     var settle;
     list.addEventListener('scroll', function () {
-      if (ticking) return; ticking = true;
-      requestAnimationFrame(function () { ticking = false; var i = nearestToCentre(); if (i !== selected) { selected = i; mark(i); } });
+      if (ticking || !list.clientWidth) return; ticking = true;
+      requestAnimationFrame(function () { ticking = false; if (!list.clientWidth) return; var i = nearestToCentre(); if (i !== selected) { selected = i; mark(i); } });
       clearTimeout(settle);
-      settle = setTimeout(function () { goTo(nearestToCentre()); }, 120);
+      settle = setTimeout(function () { if (list.clientWidth) goTo(nearestToCentre()); }, 120);
     }, { passive: true });
 
     window.addEventListener('resize', function () { goTo(selected, false); });
@@ -2667,6 +2669,16 @@ window.TRIP = {
     var startIdx = (ti >= 0 && ti < cols.length) ? ti : 0;
     // defer so layout/scroll widths are ready
     setTimeout(function () { goTo(startIdx, false); }, 30);
+    // The board is laid out while its screen is hidden, so nothing can scroll yet. Bring the selected day
+    // into place each time the board appears; otherwise it opens on day one with another date highlighted.
+    if (window.ResizeObserver) {
+      var wasHidden = !list.clientWidth;
+      new ResizeObserver(function () {
+        var hidden = !list.clientWidth;
+        if (wasHidden && !hidden) goTo(selected, false);
+        wasHidden = hidden;
+      }).observe(list);
+    }
     window.__dayGoTo = goTo;
   }
 
